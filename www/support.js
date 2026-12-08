@@ -135,6 +135,13 @@
             throw e;
           }
         }
+        var type0 = /\.pdf$/i.test(o.filename) ? 'application/pdf' : /\.json$/i.test(o.filename) ? 'application/json' : 'text/html';
+        try {
+          var file = new File([data], o.filename, { type: type0 });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: o.filename }); return { ok: true }; }
+        } catch (e) {
+          if (e && e.name === 'AbortError') { var er2 = new Error('declined'); er2.code = 'declined'; throw er2; }
+        }
         var type = /\.pdf$/i.test(o.filename) ? 'application/pdf' : /\.json$/i.test(o.filename) ? 'application/json' : 'text/html';
         var a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([data], { type: type })); a.download = o.filename;
@@ -152,6 +159,8 @@
     'footer{padding-bottom:calc(12px + env(safe-area-inset-bottom)) !important}' +
     'input,textarea,select{font-size:16px}';
   document.head.appendChild(css);
+
+  try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

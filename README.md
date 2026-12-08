@@ -6,6 +6,14 @@ Hecha con [Capacitor](https://capacitorjs.com): las pantallas son HTML locales d
 - **Bundle ID:** `com.digitalcreative92.pastify` (no lo cambies: es lo que permite actualizar sin perder datos)
 - **iOS mínimo:** 14
 
+## Versión web (PWA)
+
+La misma app se publica como página web instalable en GitHub Pages: `https://digitalcreative92.github.io/pastify-ios-/`
+
+Activarlo una sola vez: repositorio **Settings > Pages > Source: GitHub Actions**. Después cada push a `main` la actualiza.
+
+Instalar en el teléfono: ábrela en **Safari** (iPhone) o **Chrome** (Android) > Compartir > **Agregar a pantalla de inicio**. Funciona sin internet. En iPhone, la app de la pantalla de inicio guarda sus datos aparte de Safari: configura ahí tu nombre y respaldos.
+
 ## Compilar en un Mac
 
 ```bash
