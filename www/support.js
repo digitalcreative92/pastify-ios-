@@ -64,6 +64,11 @@
     var kids = [];
     for (var k = node.firstChild; k; k = k.nextSibling) inst(k, scope, kids);
     kids.forEach(function (n) { el.appendChild(n); });
+    var vv = el.getAttribute && el.getAttribute('value');
+    if (tag === 'textarea' && vv != null) { el.value = vv; }
+    if (tag === 'select' && vv != null) {
+      for (var oi = 0; oi < el.options.length; oi++) { var op = el.options[oi]; if ((op.getAttribute('value') || op.textContent) === vv) { op.setAttribute('selected', ''); el.value = (op.getAttribute('value') || op.textContent); } }
+    }
     out.push(el);
   }
 
@@ -115,6 +120,27 @@
     window.addEventListener('pagehide', function () { if (comp.componentWillUnmount) { try { comp.componentWillUnmount(); } catch (e) {} } });
     render();
   }
+
+  /* Avisos locales (solo en la app nativa; en la web no hay avisos con la app cerrada) */
+  window.PastifyNotify = {
+    sync: async function (list, ask) {
+      var cap = window.Capacitor;
+      if (!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !cap.registerPlugin) return;
+      try {
+        var LN = cap.registerPlugin('LocalNotifications');
+        var perm = await LN.checkPermissions();
+        if (perm.display !== 'granted') {
+          if (!ask) return;
+          perm = await LN.requestPermissions();
+          if (perm.display !== 'granted') return;
+        }
+        var pend = await LN.getPending();
+        if (pend.notifications && pend.notifications.length) await LN.cancel({ notifications: pend.notifications });
+        if (!list || !list.length) return;
+        await LN.schedule({ notifications: list.map(function (n, i) { return { id: i + 1, title: n.title, body: n.body, schedule: { at: n.at } }; }) });
+      } catch (e) { console.error(e); }
+    }
+  };
 
   /* Descargas: archivo + hoja de compartir de iOS (Guardar en Archivos) */
   window.claude = window.claude || {};

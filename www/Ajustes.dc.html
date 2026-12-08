@@ -54,6 +54,14 @@ a{color:inherit;text-decoration:none}
     <input type="text" aria-label="Nombre del pastor" placeholder="Nombre del pastor" value="{{pNombre}}" onInput="{{ onNombre }}" style="min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
     <input type="text" aria-label="Iglesia que pastoreas" placeholder="Iglesia que pastoreas" value="{{pIglesia}}" onInput="{{ onIglesia }}" style="min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
   </div>
+  <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+    <span style="font-size:13px;line-height:18px;font-weight:700">Personas, reuniones y listas</span>
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">{{datosTxt}}</span>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{ onSeed }}" style="min-height:36px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);font-size:14px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,0.25);flex:1 1 0">Cargar ejemplo</button>
+      <button onClick="{{ onClear }}" style="min-height:36px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);font-size:14px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,0.25);flex:1 1 0;color:var(--danger)">{{clearLabel}}</button>
+    </div>
+  </div>
   <a href="Respaldo.dc.html" style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px;padding:8px 12px">
     <span style="width:36px;height:36px;border-radius:18px;background:#2B4A9A;display:flex;align-items:center;justify-content:center;color:#FFFFFF;flex:0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
     <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column"><span style="font-size:14px;line-height:18px;font-weight:700">Respaldo</span><span style="font-size:12px;line-height:16px;color:var(--muted)">Manual y automático, en este dispositivo</span></div>
@@ -81,6 +89,10 @@ class Component extends DCLogic {
       nightTime: c.night, dayTime: c.day,
       onNightTime: (e) => { if (e.target.value) this.setCfg({ night: e.target.value }); },
       onDayTime: (e) => { if (e.target.value) this.setCfg({ day: e.target.value }); },
+      datosTxt: (this.state && this.state.msg) || (this.getPeople().length + ' personas, ' + this.getMeetings().length + ' reuniones y ' + this.getAsist().length + ' listas guardadas en este dispositivo.'),
+      clearLabel: (this.state && this.state.confirmClear) ? 'Toca otra vez' : 'Borrar todo',
+      onSeed: () => { if (this.getPeople().length && !(this.state && this.state.confirmSeed)) { this.setState({ confirmSeed: true, msg: 'Ya tienes datos. Toca «Cargar ejemplo» otra vez para agregar los de ejemplo.' }); return; } this.makeBackup('manual'); this.seedDemo(); this.setState({ confirmSeed: false, msg: 'Datos de ejemplo cargados.' }); },
+      onClear: () => { if (!(this.state && this.state.confirmClear)) { this.setState({ confirmClear: true, msg: 'Se guardará una copia en Respaldo y luego se borrarán personas, reuniones y listas.' }); return; } this.makeBackup('manual'); this.clearAll(); this.setState({ confirmClear: false, msg: 'Datos borrados. La copia está en Respaldo.' }); },
       pNombre: pr.nombre, pIglesia: pr.iglesia,
       onNombre: (e) => this.setProfile({ nombre: e.target.value }),
       onIglesia: (e) => this.setProfile({ iglesia: e.target.value })
@@ -92,13 +104,14 @@ class Component extends DCLogic {
     try { window.addEventListener('storage', this._on); } catch (e) {}
     this._tm = setInterval(() => this.forceUpdate(), 60000);
     try { this.migrate(); } catch (e) {}
+    try { if (this.init) this.init(); } catch (e) {}
     try { this.autoBackup(); } catch (e) {}
   }
   migrate() {
-    const V = 2;
+    const V = 3;
     const cur = this.lsGet('mr_ver', 0);
     if (cur >= V) return;
-    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_asistencia'].some((k) => this.lsGet(k, null) !== null);
+    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_people', 'mr_meetings', 'mr_asist'].some((k) => this.lsGet(k, null) !== null);
     if (hay) this.makeBackup('update');
     this.lsSet('mr_ver', V);
   }
@@ -128,7 +141,7 @@ class Component extends DCLogic {
   }
   getBk() { return { auto: true, every: 'dia', ...this.lsGet('mr_bkcfg', {}) }; }
   collect() {
-    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), asistencia: this.lsGet('mr_asistencia', null) };
+    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), cumples: this.lsGet('mr_birth', {}), personas: this.lsGet('mr_people', []), reuniones: this.lsGet('mr_meetings', []), asistencias: this.lsGet('mr_asist', []) };
   }
   makeBackup(kind) {
     const snap = { t: new Date().toISOString(), tipo: kind, datos: this.collect() };
@@ -161,7 +174,173 @@ class Component extends DCLogic {
       fechaHoy: D[n.getDay()].charAt(0).toUpperCase() + D[n.getDay()].slice(1) + ', ' + n.getDate() + ' de ' + MM[n.getMonth()]
     };
   }
-  renderVals() { return { ...this.baseVals(), ...this.themeVals() }; }
+  renderVals() { return { ...this.baseVals(), ...this.themeVals(), ...this.statVals() }; }
+
+  uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  qs(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } }
+  go(url) { try { location.href = url; } catch (e) {} }
+  today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  parseD(s) { const p = String(s || '').split('-').map(Number); return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]) : null; }
+  ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  ageOf(b, t) {
+    let a = t.getFullYear() - b.getFullYear();
+    const m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    return a;
+  }
+  nextBd(b, t) {
+    let n = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (n < t) n = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());
+    return n;
+  }
+  fmt(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    return d.getDate() + ' ' + M[d.getMonth()];
+  }
+  ini(name) { return String(name || '?').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  first(name) { const w = String(name || '').split(' ').filter(Boolean); return (w.length > 1 && ['don', 'doña', 'hno.', 'hna.', 'sr.', 'sra.', 'pastor'].indexOf(w[0].toLowerCase()) !== -1) ? w[1] : (w[0] || ''); }
+  fmtHora(h) { const p = String(h || '0:0').split(':').map(Number); const ap = p[0] >= 12 ? 'pm' : 'am'; return (p[0] % 12 || 12) + ':' + ('0' + (p[1] || 0)).slice(-2) + ' ' + ap; }
+  dayLabel(fecha) {
+    const d = this.parseD(fecha); if (!d) return '';
+    const D = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const diff = Math.round((d - this.today()) / 86400000);
+    if (diff === 0) return 'Hoy'; if (diff === 1) return 'Mañana'; if (diff === -1) return 'Ayer';
+    return D[d.getDay()] + ' ' + this.fmt(d);
+  }
+  waLink(tel, text) { const dg = String(tel || '').replace(/[^0-9]/g, ''); return 'https://wa.me/' + dg + '?text=' + encodeURIComponent(text || ''); }
+
+  getPeople() { return this.lsGet('mr_people', []); }
+  setPeople(a) { this.lsSet('mr_people', a); this.syncNotifs(false); }
+  getMeetings() { return this.lsGet('mr_meetings', []); }
+  setMeetings(a) { this.lsSet('mr_meetings', a); this.syncNotifs(false); }
+  getAsist() { return this.lsGet('mr_asist', []); }
+  getBirth() { return { aviso: true, hora: '5:00 pm', ...this.lsGet('mr_birth', {}) }; }
+  setBirth(p) { this.lsSet('mr_birth', { ...this.getBirth(), ...p }); this.syncNotifs(true); }
+  estadoOf(p) {
+    if (p.tipo === 'miembro') return 'Miembro';
+    const s = p.pasos || {};
+    return s.gcd ? 'Proceso GCD' : s.orando ? 'Orando' : s.volvio ? 'Volvió' : s.visito ? 'Visitó' : 'Nueva';
+  }
+
+  weekStart(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)); }
+  weekRec(reunion, off) {
+    const ws = this.weekStart(this.today());
+    const a = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + off * 7);
+    const b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7);
+    const recs = this.getAsist().filter((r) => r.reunion === reunion).filter((r) => { const d = this.parseD(r.fecha); return d && d >= a && d < b; });
+    recs.sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
+    return recs[0] || null;
+  }
+  weekIds(reunion, off) {
+    const r = this.weekRec(reunion, off); const ids = {};
+    this.getPeople().forEach((p) => { if (r && r.presentes.indexOf(p.id) !== -1) ids[p.id] = true; });
+    return ids;
+  }
+  weekN(reunion, off) { return Object.keys(this.weekIds(reunion, off)).length; }
+  ausencias(id) {
+    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración').sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
+    let n = 0;
+    for (let i = 0; i < recs.length; i++) { if (recs[i].presentes.indexOf(id) === -1) n++; else break; }
+    return n;
+  }
+  escribirHoy() {
+    const t = this.today(); const out = [];
+    this.getPeople().forEach((p) => {
+      const bd = this.parseD(p.birth); let reason = ''; let msg = 'Hola ' + this.first(p.name) + ', te estuvimos pensando. ¿Cómo estás?';
+      if (bd) {
+        const d = Math.round((this.nextBd(bd, t) - t) / 86400000);
+        if (d === 0) { reason = 'Hoy cumple años'; msg = 'Hola ' + this.first(p.name) + ', ¡feliz cumpleaños! Que Dios te bendiga hoy y siempre.'; }
+        else if (d === 1) { reason = 'Mañana cumple años'; msg = 'Hola ' + this.first(p.name) + ', mañana es tu cumpleaños. ¡Que Dios te bendiga!'; }
+      }
+      if (!reason && p.tipo === 'miembro') { const n = this.ausencias(p.id); if (n > 0) reason = n > 1 ? 'Faltó ' + n + ' veces seguidas' : 'Faltó la última vez'; }
+      if (!reason && p.tipo === 'amigo' && !p.contactada) { reason = 'Amigo por contactar'; msg = 'Hola ' + this.first(p.name) + ', gracias por acompañarnos. Nos dio mucho gusto. Cuando quieras, aquí estamos.'; }
+      if (reason) out.push({ name: p.name, initials: this.ini(p.name), reason, wa: this.waLink(p.tel, msg) });
+    });
+    return out.slice(0, 4);
+  }
+  statVals() {
+    const people = this.getPeople();
+    const rec = this.weekRec('Celebración', 0); const prev = this.weekRec('Celebración', -1);
+    const n = this.weekN('Celebración', 0), pn = this.weekN('Celebración', -1);
+    const d = n - pn;
+    return {
+      statLabel: rec ? 'Celebración de esta semana' : 'Celebración',
+      statTxt: rec ? n + ' de ' + people.length : 'Sin lista aún',
+      statDelta: rec && prev ? (d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '0') + ' vs semana pasada' : rec ? 'Sin semana previa' : 'Pasa lista',
+      statBg: rec && prev && d > 0 ? '#DDE8DA' : rec && prev && d < 0 ? '#F4DFC7' : '#E3E8F4',
+      statFg: rec && prev && d > 0 ? '#24521F' : rec && prev && d < 0 ? '#7A3E0A' : '#3A4560'
+    };
+  }
+
+  syncNotifs(ask) {
+    try {
+      const b = this.getBirth(); const now = Date.now(); const list = []; const t = this.today();
+      const hr = { '8:00 am': 8, '12:00 pm': 12, '5:00 pm': 17 }[b.hora] || 17;
+      if (b.aviso) this.getPeople().forEach((p) => {
+        const bd = this.parseD(p.birth); if (!bd || p.aviso === false) return;
+        let nb = this.nextBd(bd, t);
+        for (let k = 0; k < 2; k++) {
+          const notice = new Date(nb.getFullYear(), nb.getMonth(), nb.getDate() - 1, hr, 0, 0);
+          if (notice.getTime() > now) { list.push({ at: notice, title: 'Mañana cumple años ' + p.name, body: 'Cumple ' + (nb.getFullYear() - bd.getFullYear()) + '. Escríbele un saludo.' }); break; }
+          nb = new Date(nb.getFullYear() + 1, bd.getMonth(), bd.getDate());
+        }
+      });
+      this.getMeetings().filter((m) => m.estado === 'pendiente').forEach((m) => {
+        const d = this.parseD(m.fecha); if (!d || !m.hora) return;
+        const hm = m.hora.split(':').map(Number);
+        const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hm[0], hm[1], 0);
+        const when = new Date(at.getTime() - (m.aviso || 60) * 60000);
+        if (when.getTime() > now) list.push({ at: when, title: m.tipo + ' con ' + m.persona, body: this.fmtHora(m.hora) + ' · ' + m.lugar });
+      });
+      list.sort((a, c) => a.at - c.at);
+      if (window.PastifyNotify) window.PastifyNotify.sync(list.slice(0, 60), !!ask);
+    } catch (e) {}
+  }
+
+  seedDemo() {
+    const t = this.today();
+    const mk = (name, tipo, turn, ahead, extra) => {
+      const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ahead);
+      return { id: this.uid() + name.length, name, tipo, birth: this.ymd(new Date(d.getFullYear() - turn, d.getMonth(), d.getDate())), tel: '', aviso: true, pasos: {}, notas: '', ...extra };
+    };
+    const people = [
+      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25), mk('Lucía M.', 'miembro', 36, 40), mk('Pedro S.', 'miembro', 38, 52),
+      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120), mk('Mateo P.', 'miembro', 9, 15),
+      mk('Sofía R.', 'amigo', 29, 9, { pasos: { visito: true } }), mk('Jorge L.', 'amigo', 44, 80, { pasos: { visito: true, volvio: true }, contactada: true }),
+      mk('Marta y familia', 'amigo', 39, 150, { pasos: { visito: true, volvio: true, gcd: true }, contactada: true }),
+      mk('Daniel V.', 'amigo', 33, 210, { pasos: { visito: true, orando: true }, contactada: true }), mk('Elena T.', 'amigo', 61, 330, { pasos: { visito: true }, contactada: true })
+    ];
+    const ws = this.weekStart(t); const pw = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() - 7);
+    const ids = (a, b) => people.slice(a, b).map((p) => p.id);
+    const rec = (d, r, p) => ({ id: this.uid() + r.length, fecha: this.ymd(d), reunion: r, presentes: p });
+    const asist = [
+      rec(ws, 'Celebración', ids(0, 5).concat(ids(7, 10))), rec(pw, 'Celebración', ids(0, 4).concat(ids(7, 9))),
+      rec(ws, 'Alcance', ids(7, 9)), rec(pw, 'Alcance', ids(7, 8)), rec(ws, 'Esc. Bíblica', ids(0, 4)), rec(pw, 'Esc. Bíblica', ids(0, 5)),
+      rec(ws, 'Mep', ids(0, 3)), rec(pw, 'Mep', ids(0, 4))
+    ];
+    const tm = this.ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1));
+    const meetings = [
+      { id: this.uid() + 'a', persona: 'Sofía R.', personaId: people[7].id, tipo: 'Visita', fecha: tm, hora: '18:30', lugar: 'Casa', aviso: 60, notas: '', estado: 'pendiente' },
+      { id: this.uid() + 'b', persona: 'Daniel V.', personaId: people[10].id, tipo: 'Consejería', fecha: this.ymd(new Date(t.getFullYear(), t.getMonth(), t.getDate() + 3)), hora: '17:00', lugar: 'Iglesia', aviso: 60, notas: '', estado: 'pendiente' }
+    ];
+    this.lsSet('mr_people', people); this.lsSet('mr_asist', asist); this.lsSet('mr_meetings', meetings);
+    this.syncNotifs(false);
+  }
+  clearAll() { this.lsSet('mr_people', []); this.lsSet('mr_asist', []); this.lsSet('mr_meetings', []); this.syncNotifs(false); }
+
+  dayOpts() {
+    const D = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']; const t = this.today();
+    return [0, 1, 2, 3].map((k) => { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + k); return { label: k === 0 ? 'Hoy' : k === 1 ? 'Mañana' : D[d.getDay()] + ' ' + d.getDate(), date: this.ymd(d) }; });
+  }
+  HORAS() { return { '5:00 pm': '17:00', '6:30 pm': '18:30', '7:30 pm': '19:30' }; }
+  AVISOS() { return { '15 min': 15, '1 hora': 60, '1 día': 1440 }; }
+  pickSched(sel, st) {
+    let fecha = '';
+    if (sel.dia === 'Otro') fecha = st.fecha || ''; else { const o = this.dayOpts().find((x) => x.label === sel.dia); fecha = o ? o.date : ''; }
+    const hora = sel.hora === 'Otra' ? (st.horaLibre || '') : this.HORAS()[sel.hora] || '';
+    return { fecha, hora };
+  }
+
 
 }
 </script>

@@ -40,7 +40,10 @@ Los datos viven en el almacenamiento local de la app. Al instalar una versión n
 - `ios/` proyecto de Xcode generado por Capacitor
 - Respaldo y descargas usan los plugins `@capacitor/filesystem` y `@capacitor/share` (se guarda con "Guardar en Archivos")
 
-## Pendiente
+## Datos y avisos
 
-- Los datos de personas, reuniones y cumpleaños son de ejemplo; aún no se editan ni se guardan.
-- Las notificaciones reales de cumpleaños (un día antes) requieren agregar `@capacitor/local-notifications`.
+- Personas, reuniones, listas de asistencia y cumpleaños se guardan en el dispositivo (claves `mr_*` en el almacenamiento local; no las renombres: así se conservan al actualizar).
+- Ajustes > *Cargar ejemplo* llena la app con datos de prueba; *Borrar todo* la vacía (guarda antes una copia en Respaldo).
+- **Avisos reales** (app iOS): cumpleaños un día antes a la hora elegida y recordatorio de cada reunión, con `@capacitor/local-notifications`. iOS pide permiso la primera vez que guardas una persona con cumpleaños o agendas una reunión. iOS permite hasta 64 avisos pendientes; se programan los 60 más cercanos.
+- **Versión web (PWA):** no hay avisos con la app cerrada; los cumpleaños se ven al abrirla (Inicio y Mi día).
+- La pantalla *Equipo* sigue con datos de ejemplo.
