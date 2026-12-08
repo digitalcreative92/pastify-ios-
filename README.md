@@ -46,4 +46,4 @@ Los datos viven en el almacenamiento local de la app. Al instalar una versión n
 - Ajustes > *Cargar ejemplo* llena la app con datos de prueba; *Borrar todo* la vacía (guarda antes una copia en Respaldo).
 - **Avisos reales** (app iOS): cumpleaños un día antes a la hora elegida y recordatorio de cada reunión, con `@capacitor/local-notifications`. iOS pide permiso la primera vez que guardas una persona con cumpleaños o agendas una reunión. iOS permite hasta 64 avisos pendientes; se programan los 60 más cercanos.
 - **Versión web (PWA):** no hay avisos con la app cerrada; los cumpleaños se ven al abrirla (Inicio y Mi día).
-- La pantalla *Equipo* sigue con datos de ejemplo.
+- *Equipo* lista a quien tenga un servicio escrito en su ficha ("Cómo sirve en la iglesia") y marca "Por animar" a quien faltó a la última Celebración.

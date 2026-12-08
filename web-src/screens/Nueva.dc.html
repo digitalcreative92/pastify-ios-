@@ -51,6 +51,12 @@ a{color:inherit;text-decoration:none}
     </div>
 
   <div style="display:flex;flex-direction:column;gap:6px">
+    <label for="rol" style="font-size:13px;line-height:18px;font-weight:600">Cómo sirve en la iglesia (opcional)</label>
+    <input id="rol" type="text" placeholder="Ej. Recibe a la gente, alabanza" value="{{rol}}" onInput="{{ onRol }}" style="min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">Quien tenga un servicio aparece en Equipo.</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:6px">
     <label for="tel" style="font-size:13px;line-height:18px;font-weight:600">Teléfono (opcional)</label>
     <input id="tel" type="tel" placeholder="Para escribirle por WhatsApp" value="{{tel}}" onInput="{{ onTel }}" style="min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
   </div>
@@ -82,7 +88,7 @@ class Component extends DCLogic {
     const id = this.qs('id'); const tipo = this.qs('tipo');
     if (id) {
       const p = this.getPeople().find((x) => x.id === id);
-      if (p) this.setState({ editId: id, nombre: p.name, fecha: p.birth || '', tel: p.tel || '', tipo: p.tipo === 'miembro' ? 'Miembro' : 'Amigo de la iglesia', aviso: p.aviso !== false });
+      if (p) this.setState({ editId: id, nombre: p.name, fecha: p.birth || '', tel: p.tel || '', rol: p.rol || '', tipo: p.tipo === 'miembro' ? 'Miembro' : 'Amigo de la iglesia', aviso: p.aviso !== false });
     } else if (tipo) { this.setState({ tipo: tipo === 'miembro' ? 'Miembro' : 'Amigo de la iglesia' }); }
   }
   baseVals() {
@@ -109,6 +115,7 @@ class Component extends DCLogic {
       onNombre: (e) => this.setState({ nombre: e.target.value, err: '' }),
       onFecha: (e) => this.setState({ fecha: e.target.value }),
       onTel: (e) => this.setState({ tel: e.target.value }),
+      rol: st.rol || '', onRol: (e) => this.setState({ rol: e.target.value }),
       ageTxt, birthNote,
       tipos: ['Miembro', 'Amigo de la iglesia'].map((o) => ({
         label: o, pressed: tipo === o ? 'true' : 'false',
@@ -122,10 +129,10 @@ class Component extends DCLogic {
       onSave: () => {
         const name = (st.nombre || '').trim();
         if (!name) { this.setState({ err: 'Escribe el nombre.' }); return; }
-        const rec = { name, birth: fecha, tel: (st.tel || '').trim(), tipo: tipo === 'Miembro' ? 'miembro' : 'amigo', aviso };
+        const rec = { name, birth: fecha, tel: (st.tel || '').trim(), rol: (st.rol || '').trim(), tipo: tipo === 'Miembro' ? 'miembro' : 'amigo', aviso };
         const list = this.getPeople();
         if (editing) this.setPeople(list.map((x) => (x.id === st.editId ? { ...x, ...rec } : x)));
-        else this.setPeople(list.concat([{ id: this.uid(), pasos: {}, notas: '', ...rec }]));
+        else this.setPeople(list.concat([{ id: this.uid(), pasos: {}, notas: '', alta: this.ymd(t), ...rec }]));
         if (fecha && aviso) this.syncNotifs(true);
         this.go('Personas.dc.html' + (rec.tipo === 'miembro' ? '?tab=miembros' : ''));
       },
@@ -276,7 +283,9 @@ class Component extends DCLogic {
   }
   weekN(reunion, off) { return Object.keys(this.weekIds(reunion, off)).length; }
   ausencias(id) {
-    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración').sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
+    const me = this.getPeople().find((x) => x.id === id);
+    const alta = me && me.alta ? me.alta : '';
+    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración' && r.fecha >= alta).sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
     let n = 0;
     for (let i = 0; i < recs.length; i++) { if (recs[i].presentes.indexOf(id) === -1) n++; else break; }
     return n;
@@ -342,8 +351,8 @@ class Component extends DCLogic {
       return { id: this.uid() + name.length, name, tipo, birth: this.ymd(new Date(d.getFullYear() - turn, d.getMonth(), d.getDate())), tel: '', aviso: true, pasos: {}, notas: '', ...extra };
     };
     const people = [
-      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25), mk('Lucía M.', 'miembro', 36, 40), mk('Pedro S.', 'miembro', 38, 52),
-      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120), mk('Mateo P.', 'miembro', 9, 15),
+      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25, { rol: 'Recibe a la gente' }), mk('Lucía M.', 'miembro', 36, 40, { rol: 'Cuida a los niños' }), mk('Pedro S.', 'miembro', 38, 52),
+      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120, { rol: 'Alabanza' }), mk('Mateo P.', 'miembro', 9, 15),
       mk('Sofía R.', 'amigo', 29, 9, { pasos: { visito: true } }), mk('Jorge L.', 'amigo', 44, 80, { pasos: { visito: true, volvio: true }, contactada: true }),
       mk('Marta y familia', 'amigo', 39, 150, { pasos: { visito: true, volvio: true, gcd: true }, contactada: true }),
       mk('Daniel V.', 'amigo', 33, 210, { pasos: { visito: true, orando: true }, contactada: true }), mk('Elena T.', 'amigo', 61, 330, { pasos: { visito: true }, contactada: true })

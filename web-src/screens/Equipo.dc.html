@@ -28,9 +28,9 @@ a{color:inherit;text-decoration:none}
     <span style="font-size:12px;line-height:16px;color:var(--muted)">Se levanta un líder a la vez. Empieza con tareas pequeñas.</span>
   </div>
   <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;padding:10px 0">
-    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">6</span><span style="font-size:12px;color:var(--muted)">Sirven</span></div>
-    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;border-left:1px solid #E3E8F4;border-right:1px solid #E3E8F4"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">4</span><span style="font-size:12px;color:var(--muted)">Cumplen</span></div>
-    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">2</span><span style="font-size:12px;color:var(--muted)">Por animar</span></div>
+    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">{{nSirven}}</span><span style="font-size:12px;color:var(--muted)">Sirven</span></div>
+    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center;border-left:1px solid #E3E8F4;border-right:1px solid #E3E8F4"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">{{nCumplen}}</span><span style="font-size:12px;color:var(--muted)">Cumplen</span></div>
+    <div style="flex:1 1 0;display:flex;flex-direction:column;align-items:center"><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:24px;line-height:28px;font-weight:700">{{nAnimar}}</span><span style="font-size:12px;color:var(--muted)">Por animar</span></div>
   </div>
 </div>
 
@@ -38,22 +38,23 @@ a{color:inherit;text-decoration:none}
   <div style="display:flex;flex-direction:column;gap:6px">
     <h2 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:18px;line-height:22px;font-weight:700">Quién sirve</h2>
     <sc-for list="{{members}}" as="m" hint-placeholder-count="3">
-      <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px">
+      <a href="{{ m.href }}" style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px">
         <div style="width:36px;height:36px;border-radius:18px;background:#E3E8F4;color:#14213D;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto">{{m.initials}}</div>
         <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column">
           <span style="font-size:14px;line-height:18px;font-weight:600">{{m.name}}</span>
           <span style="font-size:12px;line-height:16px;color:var(--muted)">{{m.role}}</span>
         </div>
         <span style="flex:0 0 auto;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{m.chipBg}};color:{{m.chipFg}}">{{m.status}}</span>
-      </div>
+      </a>
     </sc-for>
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">{{vacio}}</span>
   </div>
 
   <div style="display:flex;flex-direction:column;gap:6px;background:#2B4A9A;color:#FFFFFF;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.25);padding:12px">
     <span style="font-size:11px;line-height:14px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#E3E8F4">Siguiente paso</span>
-    <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:22px;font-weight:600">Pídele a Carlos que reciba a la gente el domingo.</span>
-    <span style="font-size:12px;line-height:16px;color:#E3E8F4">Es una tarea pequeña. Si cumple 4 semanas, ya puedes darle algo más.</span>
-    <button style="min-height:34px;border-radius:10px;border:0;background:#FFFFFF;color:#14213D;font-size:13px;font-weight:600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><path d="M3 11l18-8-8 18-2-8z"/></svg>Enviarle la invitación</button>
+    <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:22px;font-weight:600">{{paso}}</span>
+    <span style="font-size:12px;line-height:16px;color:#E3E8F4">{{pasoNota}}</span>
+    <a href="{{ pasoHref }}" target="_blank" rel="noopener noreferrer" style="min-height:34px;border-radius:10px;background:#FFFFFF;color:#14213D;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center">{{pasoBtn}}</a>
   </div>
 
   <div class="opt" style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px">
@@ -84,12 +85,27 @@ class Component extends DCLogic {
   baseVals() {
     const ok = { chipBg: '#DDE8DA', chipFg: '#24521F' };
     const warn = { chipBg: '#F4DFC7', chipFg: '#7A3E0A' };
+    const hasRec = this.getAsist().some((r) => r.reunion === 'Celebración');
+    const team = this.getPeople().filter((p) => (p.rol || '').trim()).map((p) => {
+      const a = hasRec ? this.ausencias(p.id) : 0;
+      return { p, name: p.name, initials: this.ini(p.name), role: p.rol, status: a > 0 ? 'Por animar' : 'Cumple', href: 'Ficha.dc.html?id=' + encodeURIComponent(p.id), ...(a > 0 ? warn : ok) };
+    });
+    const animar = team.filter((m) => m.status === 'Por animar');
+    const cand = this.getPeople().filter((p) => p.tipo === 'miembro' && !(p.rol || '').trim())[0];
+    let paso, nota, btn, href;
+    if (animar.length) {
+      const m = animar[0]; const msg = 'Hola ' + this.first(m.name) + ', te extrañamos. ¿Cómo estás? Gracias por servir.';
+      paso = 'Anima a ' + m.name + ' con un mensaje.'; nota = 'Un saludo a tiempo mantiene al equipo con ganas de servir.'; btn = 'Escribirle por WhatsApp'; href = this.waLink(m.p.tel, msg);
+    } else if (cand) {
+      const msg = 'Hola ' + this.first(cand.name) + ', ¿te gustaría ayudarnos con una tarea pequeña el domingo? Con gusto te explico.';
+      paso = 'Pídele a ' + cand.name + ' una tarea pequeña el domingo.'; nota = 'Es poco. Si cumple 4 semanas, ya puedes darle algo más. Luego anota su servicio en su ficha.'; btn = 'Enviarle la invitación'; href = this.waLink(cand.tel, msg);
+    } else {
+      paso = 'Agrega a tus miembros para empezar tu equipo.'; nota = 'Después, en la ficha de cada persona, escribe cómo sirve.'; btn = 'Ir a Personas'; href = 'Personas.dc.html?tab=miembros';
+    }
     return {
-      members: [
-        { name: 'Carlos P.', initials: 'CP', role: 'Recibe a la gente', status: 'Cumple', ...ok },
-        { name: 'Lucía y Pedro', initials: 'LP', role: 'Cuidan a los niños, en dupla', status: 'Cumple', ...ok },
-        { name: 'Ana G.', initials: 'AG', role: 'Alabanza', status: 'Por animar', ...warn }
-      ]
+      members: team, nSirven: team.length, nCumplen: team.length - animar.length, nAnimar: animar.length,
+      vacio: team.length ? '' : 'Aún no hay líderes. En la ficha de una persona, toca «Editar datos» y escribe cómo sirve.',
+      paso, pasoNota: nota, pasoBtn: btn, pasoHref: href
     };
   }
 
@@ -232,7 +248,9 @@ class Component extends DCLogic {
   }
   weekN(reunion, off) { return Object.keys(this.weekIds(reunion, off)).length; }
   ausencias(id) {
-    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración').sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
+    const me = this.getPeople().find((x) => x.id === id);
+    const alta = me && me.alta ? me.alta : '';
+    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración' && r.fecha >= alta).sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
     let n = 0;
     for (let i = 0; i < recs.length; i++) { if (recs[i].presentes.indexOf(id) === -1) n++; else break; }
     return n;
@@ -298,8 +316,8 @@ class Component extends DCLogic {
       return { id: this.uid() + name.length, name, tipo, birth: this.ymd(new Date(d.getFullYear() - turn, d.getMonth(), d.getDate())), tel: '', aviso: true, pasos: {}, notas: '', ...extra };
     };
     const people = [
-      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25), mk('Lucía M.', 'miembro', 36, 40), mk('Pedro S.', 'miembro', 38, 52),
-      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120), mk('Mateo P.', 'miembro', 9, 15),
+      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25, { rol: 'Recibe a la gente' }), mk('Lucía M.', 'miembro', 36, 40, { rol: 'Cuida a los niños' }), mk('Pedro S.', 'miembro', 38, 52),
+      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120, { rol: 'Alabanza' }), mk('Mateo P.', 'miembro', 9, 15),
       mk('Sofía R.', 'amigo', 29, 9, { pasos: { visito: true } }), mk('Jorge L.', 'amigo', 44, 80, { pasos: { visito: true, volvio: true }, contactada: true }),
       mk('Marta y familia', 'amigo', 39, 150, { pasos: { visito: true, volvio: true, gcd: true }, contactada: true }),
       mk('Daniel V.', 'amigo', 33, 210, { pasos: { visito: true, orando: true }, contactada: true }), mk('Elena T.', 'amigo', 61, 330, { pasos: { visito: true }, contactada: true })

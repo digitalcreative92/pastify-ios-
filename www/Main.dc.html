@@ -296,7 +296,9 @@ class Component extends DCLogic {
   }
   weekN(reunion, off) { return Object.keys(this.weekIds(reunion, off)).length; }
   ausencias(id) {
-    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración').sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
+    const me = this.getPeople().find((x) => x.id === id);
+    const alta = me && me.alta ? me.alta : '';
+    const recs = this.getAsist().filter((r) => r.reunion === 'Celebración' && r.fecha >= alta).sort((x, y) => (x.fecha < y.fecha ? 1 : -1));
     let n = 0;
     for (let i = 0; i < recs.length; i++) { if (recs[i].presentes.indexOf(id) === -1) n++; else break; }
     return n;
@@ -362,8 +364,8 @@ class Component extends DCLogic {
       return { id: this.uid() + name.length, name, tipo, birth: this.ymd(new Date(d.getFullYear() - turn, d.getMonth(), d.getDate())), tel: '', aviso: true, pasos: {}, notas: '', ...extra };
     };
     const people = [
-      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25), mk('Lucía M.', 'miembro', 36, 40), mk('Pedro S.', 'miembro', 38, 52),
-      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120), mk('Mateo P.', 'miembro', 9, 15),
+      mk('Don Mario', 'miembro', 68, 1), mk('Carlos P.', 'miembro', 41, 25, { rol: 'Recibe a la gente' }), mk('Lucía M.', 'miembro', 36, 40, { rol: 'Cuida a los niños' }), mk('Pedro S.', 'miembro', 38, 52),
+      mk('Rosa M.', 'miembro', 55, 75), mk('Ana G.', 'miembro', 24, 120, { rol: 'Alabanza' }), mk('Mateo P.', 'miembro', 9, 15),
       mk('Sofía R.', 'amigo', 29, 9, { pasos: { visito: true } }), mk('Jorge L.', 'amigo', 44, 80, { pasos: { visito: true, volvio: true }, contactada: true }),
       mk('Marta y familia', 'amigo', 39, 150, { pasos: { visito: true, volvio: true, gcd: true }, contactada: true }),
       mk('Daniel V.', 'amigo', 33, 210, { pasos: { visito: true, orando: true }, contactada: true }), mk('Elena T.', 'amigo', 61, 330, { pasos: { visito: true }, contactada: true })
