@@ -1,0 +1,6 @@
+{
+  "appId": "com.digitalcreative92.pastify",
+  "appName": "Pastify",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#0D1936" }
+}

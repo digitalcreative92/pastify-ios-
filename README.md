@@ -1,0 +1,38 @@
+# Pastify para iOS
+
+App de cuidado pastoral (asistencia, personas y amigos, reuniones, informes, respaldo local, tema día/noche).
+Hecha con [Capacitor](https://capacitorjs.com): las pantallas son HTML locales dentro de una app nativa de iOS. Funciona sin internet.
+
+- **Bundle ID:** `com.digitalcreative92.pastify` (no lo cambies: es lo que permite actualizar sin perder datos)
+- **iOS mínimo:** 14
+
+## Compilar en un Mac
+
+```bash
+npm install
+npm run sync      # genera www/ y sincroniza con ios/
+npm run open      # abre Xcode
+```
+
+En Xcode: **App > Signing & Capabilities**, elige tu *Team* y ejecuta en tu iPhone o simulador.
+
+## Compilar sin Mac (GitHub Actions)
+
+Cada push a `main` ejecuta `.github/workflows/ios.yml` y genera `Pastify-sin-firmar.ipa` (pestaña Actions > Artifacts).
+Ese `.ipa` **no está firmado**: para instalarlo hay que firmarlo con tu Apple ID (AltStore, Sideloadly) o subir una versión firmada a TestFlight desde Xcode.
+
+## Actualizar sin perder datos
+
+Los datos viven en el almacenamiento local de la app. Al instalar una versión nueva **con el mismo Bundle ID y el mismo certificado/equipo**, iOS conserva los datos. Además, al abrir una versión nueva Pastify guarda una copia automática ("Actualización") en Respaldo. Sube `CURRENT_PROJECT_VERSION` en Xcode en cada versión.
+
+## Estructura
+
+- `web-src/screens/` pantallas (`*.dc.html`), `web-src/dc-lite.js` motor mínimo que las ejecuta
+- `scripts/build-www.mjs` genera `www/` (pantallas + motor + fuentes + logo)
+- `ios/` proyecto de Xcode generado por Capacitor
+- Respaldo y descargas usan los plugins `@capacitor/filesystem` y `@capacitor/share` (se guarda con "Guardar en Archivos")
+
+## Pendiente
+
+- Los datos de personas, reuniones y cumpleaños son de ejemplo; aún no se editan ni se guardan.
+- Las notificaciones reales de cumpleaños (un día antes) requieren agregar `@capacitor/local-notifications`.

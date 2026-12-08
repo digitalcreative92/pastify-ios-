@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<title>Pastify - Pasar lista</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+@media (max-height:760px){.opt{display:none !important}}
+</style>
+</helmet>
+<div style="{{themeVars}}--g:clamp(6px,1.3vh,12px);--s:clamp(10px,2.2vh,20px);--px:clamp(14px,5vw,22px);position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif">
+<div style="position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column">
+<main style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+
+<div style="padding:var(--g) var(--px) 0;display:flex;flex-direction:column;gap:var(--g)">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <a href="Asistencia.dc.html" style="display:flex;align-items:center;gap:4px;min-height:36px;font-size:13px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Asistencia</a>
+    <div style="display:flex;gap:6px">
+      <a href="Cumples.dc.html" style="min-height:32px;padding:0 10px;border-radius:10px;border:1.5px solid var(--text);font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:0px;flex:0 0 auto"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8c-2 0-4-1-4-3s3-2 4 3c1-5 4-5 4-3s-2 3-4 3z"/></svg>Cumpleaños</a>
+      <a href="Nueva.dc.html" style="min-height:32px;padding:0 10px;border-radius:10px;background:#D6402F;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px">+ Agregar</a>
+    </div>
+  </div>
+  <h1 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:26px;line-height:30px;font-weight:800">Pasar lista</h1>
+  <div style="display:flex;gap:6px">
+    <select aria-label="Reunión" value="{{meeting}}" onChange="{{ onMeeting }}" style="flex:1 1 0;min-width:0;min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
+      <option>Celebración</option>
+      <option>Mep</option>
+      <option>Planeación</option>
+      <option>Alcance</option>
+      <option>Esc. Bíblica</option>
+    </select>
+    <input type="search" aria-label="Buscar persona" placeholder="Buscar nombre" value="{{q}}" onInput="{{ onQ }}" style="flex:1 1 0;min-width:0;min-height:38px;box-sizing:border-box;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--pill);color:var(--text);font-size:14px">
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span style="font-size:13px;line-height:18px;font-weight:600">Presentes {{n}} de {{total}} ({{pct}} %)</span>
+    <span style="flex:0 0 auto;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{dBg}};color:{{dFg}}">{{delta}} vs semana pasada</span>
+  </div>
+</div>
+
+<div style="padding:8px var(--px) 8px;flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+  <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+    <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px">
+      <div style="width:36px;height:36px;border-radius:18px;background:#E3E8F4;color:#14213D;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto">{{r.initials}}</div>
+      <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column">
+        <span style="font-size:14px;line-height:18px;font-weight:600">{{r.name}}</span>
+        <span style="font-size:12px;line-height:16px;color:var(--muted)">{{r.sub}}</span>
+      </div>
+      <span style="flex:0 0 auto;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border-radius:999px;display:{{r.chipDisplay}};background:#F4DFC7;color:#7A3E0A">{{r.chip}}</span>
+      <button onClick="{{ r.toggle }}" aria-label="{{r.aria}}" aria-pressed="{{ r.pressed }}" style="width:36px;height:36px;flex:0 0 auto;border-radius:10px;border:2px solid var(--text);padding:0;background:{{r.bg}};display:flex;align-items:center;justify-content:center">
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{r.checkDisplay}}"><path d="M2.5 7.5l3 3 6-6.5"/></svg>
+      </button>
+    </div>
+  </sc-for>
+</div>
+
+</main>
+<div style="margin-top:auto;padding:10px var(--px) 14px;border-top:1px solid var(--navstroke);background:var(--nav);color:var(--text)">
+  <button onClick="{{ save }}" style="min-height:40px;border-radius:14px;border:0;background:#D6402F;color:#FFFFFF;font-size:15px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 #8F2619;width:100%;background:{{saveBg}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px;flex:0 0 auto"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>{{saveLabel}}</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  ageOf(b, t) {
+    let a = t.getFullYear() - b.getFullYear();
+    const m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    return a;
+  }
+  nextBd(b, t) {
+    let n = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (n < t) n = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());
+    return n;
+  }
+  fmt(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    return d.getDate() + ' ' + M[d.getMonth()];
+  }
+  ini(name) { return name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  people() {
+    const t = this.today();
+    const mk = (id, name, turn, ahead) => {
+      const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ahead);
+      return { id, name, birth: new Date(d.getFullYear() - turn, d.getMonth(), d.getDate()) };
+    };
+    return [
+      mk('mario', 'Don Mario', 68, 1),
+      mk('mateo', 'Mateo P.', 9, 15),
+      mk('sofia', 'Sofía R.', 29, 9),
+      mk('carlos', 'Carlos P.', 41, 25),
+      mk('lucia', 'Lucía M.', 36, 40),
+      mk('pedro', 'Pedro S.', 38, 52),
+      mk('rosa', 'Rosa M.', 55, 75),
+      mk('ana', 'Ana G.', 24, 120),
+      mk('daniel', 'Daniel V.', 33, 210),
+      mk('elena', 'Elena T.', 61, 330)
+    ];
+  }
+
+  baseVals() {
+    const st = this.state || {};
+    const t = this.today();
+    const present = st.present || { mario: true, sofia: true, carlos: true, lucia: true };
+    const q = (st.q || '').toLowerCase();
+    const all = this.people();
+    const rows = all.filter((p) => p.name.toLowerCase().indexOf(q) !== -1).map((p) => {
+      const age = this.ageOf(p.birth, t);
+      const nb = this.nextBd(p.birth, t);
+      const days = Math.round((nb - t) / 86400000);
+      const on = !!present[p.id];
+      const chip = days === 0 ? 'Hoy cumple' : days === 1 ? 'Mañana cumple' : days <= 7 ? 'En ' + days + ' días' : '';
+      return {
+        name: p.name, initials: this.ini(p.name),
+        sub: age + ' años · ' + this.fmt(p.birth),
+        chip, chipDisplay: chip ? 'block' : 'none',
+        bg: on ? '#D6402F' : 'var(--pill)',
+        checkDisplay: on ? 'block' : 'none',
+        pressed: on ? 'true' : 'false',
+        aria: (on ? 'Quitar asistencia de ' : 'Marcar asistencia de ') + p.name,
+        toggle: () => this.setState({ present: { ...present, [p.id]: !on }, saved: false })
+      };
+    });
+    const n = all.filter((p) => present[p.id]).length;
+    const total = all.length;
+    const diff = n - 3;
+    const saved = !!st.saved;
+    return {
+      rows, n, total, pct: Math.round((n / total) * 100),
+      delta: (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff),
+      dBg: diff > 0 ? '#DDE8DA' : diff < 0 ? '#F4DFC7' : '#E4DCC8',
+      dFg: diff > 0 ? '#24521F' : diff < 0 ? '#7A3E0A' : '#3F4A52',
+      meeting: st.meeting || 'Celebración',
+      onMeeting: (e) => this.setState({ meeting: e.target.value }),
+      q: st.q || '',
+      onQ: (e) => this.setState({ q: e.target.value }),
+      save: () => { this.lsSet('mr_asistencia', { reunion: st.meeting || 'Celebración', fecha: new Date().toISOString(), presentes: Object.keys(present).filter((k) => present[k]) }); this.setState({ saved: true }); },
+      saveLabel: saved ? 'Asistencia guardada' : 'Guardar asistencia',
+      saveBg: saved ? '#1F8A4C' : '#D6402F'
+    };
+  }
+
+  componentDidMount() {
+    this._on = () => this.forceUpdate();
+    try { window.addEventListener('storage', this._on); } catch (e) {}
+    this._tm = setInterval(() => this.forceUpdate(), 60000);
+    try { this.migrate(); } catch (e) {}
+    try { this.autoBackup(); } catch (e) {}
+  }
+  migrate() {
+    const V = 2;
+    const cur = this.lsGet('mr_ver', 0);
+    if (cur >= V) return;
+    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_asistencia'].some((k) => this.lsGet(k, null) !== null);
+    if (hay) this.makeBackup('update');
+    this.lsSet('mr_ver', V);
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this._on); } catch (e) {}
+    clearInterval(this._tm);
+  }
+  lsGet(k, d) {
+    try { const s = window.localStorage.getItem(k); if (s) return JSON.parse(s); } catch (e) {}
+    return (this._mem && this._mem[k] !== undefined) ? this._mem[k] : d;
+  }
+  lsSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); if (this._mem) delete this._mem[k]; }
+    catch (e) { this._mem = this._mem || {}; this._mem[k] = v; }
+  }
+  getCfg() { return { mode: 'auto', night: '19:00', day: '06:00', ...this.lsGet('mr_cfg', {}) }; }
+  setCfg(p) { this.lsSet('mr_cfg', { ...this.getCfg(), ...p }); this.forceUpdate(); }
+  getProfile() { return { nombre: '', iglesia: '', ...this.lsGet('mr_profile', {}) }; }
+  setProfile(p) { this.lsSet('mr_profile', { ...this.getProfile(), ...p }); this.forceUpdate(); }
+  isNight(c) {
+    if (c.mode === 'night') return true;
+    if (c.mode === 'day') return false;
+    const d = new Date(); const m = d.getHours() * 60 + d.getMinutes();
+    const tm = (h) => { const p = String(h).split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+    const n = tm(c.night), a = tm(c.day);
+    return n > a ? (m >= n || m < a) : (m >= n && m < a);
+  }
+  getBk() { return { auto: true, every: 'dia', ...this.lsGet('mr_bkcfg', {}) }; }
+  collect() {
+    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), asistencia: this.lsGet('mr_asistencia', null) };
+  }
+  makeBackup(kind) {
+    const snap = { t: new Date().toISOString(), tipo: kind, datos: this.collect() };
+    this.lsSet('mr_backups', [snap, ...this.lsGet('mr_backups', [])].slice(0, 3));
+    return snap;
+  }
+  autoBackup() {
+    const bk = this.getBk();
+    if (!bk.auto) return;
+    const list = this.lsGet('mr_backups', []);
+    const last = list.length ? new Date(list[0].t).getTime() : 0;
+    const gap = bk.every === 'semana' ? 7 * 86400000 : 86400000;
+    if (Date.now() - last >= gap) this.makeBackup('auto');
+  }
+  fmtDT(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap;
+  }
+  themeVals() {
+    const c = this.getCfg(); const night = this.isNight(c); const pr = this.getProfile();
+    const D = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const n = new Date();
+    return {
+      themeVars: night ? '--bg:linear-gradient(180deg,#1C2B57 0%,#13224C 55%,#0D1936 100%);--text:#FFFFFF;--muted:#B9C5E8;--pill:rgba(255,255,255,0.10);--stroke:rgba(255,255,255,0.22);--nav:#0F1A3B;--navstroke:rgba(255,255,255,0.12);--danger:#FF8A7A;--sec:#2A3B6B;--sec-text:#FFFFFF;--accent2:#FF9A8B;color-scheme:dark;' : '--bg:linear-gradient(180deg,#D9EAFF 0%,#EDF4FF 50%,#FFF6E3 100%);--text:#14213D;--muted:#4A5A7A;--pill:#FFFFFF;--stroke:#B3C0E0;--nav:#FFFFFF;--navstroke:#D5DDF0;--danger:#B3261E;--sec:#DCE6F7;--sec-text:#14213D;--accent2:#C23524;color-scheme:light;',
+      themeToggle: () => this.setCfg({ mode: night ? 'day' : 'night' }),
+      sunDisplay: night ? 'block' : 'none', moonDisplay: night ? 'none' : 'block',
+      saludoNombre: pr.nombre ? pr.nombre.split(' ')[0] : 'pastor',
+      fechaHoy: D[n.getDay()].charAt(0).toUpperCase() + D[n.getDay()].slice(1) + ', ' + n.getDate() + ' de ' + MM[n.getMonth()]
+    };
+  }
+  renderVals() { return { ...this.baseVals(), ...this.themeVals() }; }
+
+}
+</script>
+</body>
+</html>

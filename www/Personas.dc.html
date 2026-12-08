@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<title>Pastify - Personas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+@media (max-height:760px){.opt{display:none !important}}
+</style>
+</helmet>
+<div style="{{themeVars}}--g:clamp(6px,1.3vh,12px);--s:clamp(10px,2.2vh,20px);--px:clamp(14px,5vw,22px);position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif">
+<div style="position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column">
+<main style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+
+<div style="padding:var(--s) var(--px) 0;display:flex;flex-direction:column;gap:var(--g)">
+  <div style="display:flex;flex-direction:column;gap:2px">
+    <h1 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:26px;line-height:30px;font-weight:800">Personas</h1>
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">Una ficha solo para quien la necesite.</span>
+  </div>
+  <div style="display:flex;gap:3px;background:var(--pill);border-radius:12px;padding:3px">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+      <button onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="flex:1 1 0;min-width:0;min-height:34px;padding:0 4px;border:0;border-radius:9px;font-size:13px;font-weight:600;background:{{t.bg}};color:{{t.fg}}">{{t.label}}</button>
+    </sc-for>
+  </div>
+  <button style="min-height:34px;border-radius:10px;border:1.5px dashed var(--text);background:transparent;color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{addLabel}}
+  </button>
+</div>
+
+<div style="padding:var(--g) var(--px) 0;display:flex;flex-direction:column;gap:var(--g)">
+  <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <h2 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:18px;line-height:22px;font-weight:700">{{g.title}}</h2>
+        <span style="font-size:12px;color:var(--muted)">{{g.count}}</span>
+      </div>
+      <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+        <a href="{{ it.href }}" style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:8px 12px">
+          <div style="width:36px;height:36px;border-radius:18px;background:#E3E8F4;color:#14213D;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:0 0 auto">{{it.initials}}</div>
+          <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column">
+            <span style="font-size:14px;line-height:18px;font-weight:600">{{it.name}}</span>
+            <span style="font-size:12px;line-height:16px;color:var(--muted)">{{it.note}}</span>
+          </div>
+          <span style="flex:0 0 auto;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{it.chipBg}};color:{{it.chipFg}}">{{it.status}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </sc-for>
+</div>
+
+</main>
+<nav aria-label="Principal" style="border-top:1px solid var(--navstroke);background:var(--nav);color:var(--text);display:flex;padding:4px 4px 8px">
+<a href="Inicio.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M4 11l8-7 8 7v9H4z"/></svg>Inicio</a>
+<a href="Personas.dc.html" aria-current="page" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--accent2);font-size:11px;font-weight:800"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></svg>Personas</a>
+<a href="Reuniones.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reuniones</a>
+<a href="Asistencia.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Asistencia</a>
+<a href="Informes.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Informes</a>
+</nav>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  baseVals() {
+    const tab = (this.state && this.state.tab) || 'amigos';
+    const ok = { chipBg: '#DDE8DA', chipFg: '#24521F' };
+    const warn = { chipBg: '#F4DFC7', chipFg: '#7A3E0A' };
+    const neu = { chipBg: '#E4DCC8', chipFg: '#3F4A52' };
+    const nuevo = { chipBg: '#D9E6F2', chipFg: '#1B4565' };
+    const F = 'Ficha.dc.html';
+    const amigos = [
+      { title: 'Por contactar', items: [
+        { name: 'Sofía R.', initials: 'SR', note: 'Primera visita hace 5 días', status: 'Nueva', href: F, ...nuevo },
+        { name: 'Jorge L.', initials: 'JL', note: 'Vino 2 veces, sin contacto', status: 'Por escribir', href: F, ...warn }
+      ] },
+      { title: 'En camino', items: [
+        { name: 'Marta y familia', initials: 'MF', note: 'Va en el Proceso GCD', status: 'Proceso GCD', href: F, ...ok },
+        { name: 'Daniel V.', initials: 'DV', note: 'Pidió oración por su trabajo', status: 'Orando', href: F, ...ok },
+        { name: 'Elena T.', initials: 'ET', note: 'Vecina, viene a eventos', status: 'Cercana', href: F, ...neu }
+      ] }
+    ];
+    const miembros = [
+      { title: 'Por animar', items: [
+        { name: 'Rosa M.', initials: 'RM', note: 'Faltó 2 domingos seguidos', status: 'Ausente', href: '#', ...warn },
+        { name: 'Ana G.', initials: 'AG', note: 'Faltó el domingo pasado', status: 'Ausente', href: '#', ...warn }
+      ] },
+      { title: 'Activos', items: [
+        { name: 'Carlos P.', initials: 'CP', note: 'Recibe a la gente', status: 'Activo', href: '#', ...ok },
+        { name: 'Lucía y Pedro', initials: 'LP', note: 'Cuidan a los niños', status: 'Activo', href: '#', ...ok },
+        { name: 'Don Mario', initials: 'DM', note: 'Cumple años mañana', status: 'Activo', href: '#', ...ok }
+      ] }
+    ];
+    const src = tab === 'amigos' ? amigos : miembros;
+    const groups = src.map((g) => ({ title: g.title, count: g.items.length, items: g.items }));
+    const tabs = [
+      { key: 'amigos', label: 'Amigos de la iglesia' },
+      { key: 'miembros', label: 'Miembros' }
+    ].map((t) => ({
+      label: t.label,
+      pressed: tab === t.key ? 'true' : 'false',
+      bg: tab === t.key ? '#D6402F' : 'transparent',
+      fg: tab === t.key ? '#FFFFFF' : 'var(--text)',
+      pick: () => this.setState({ tab: t.key })
+    }));
+    return { tabs, groups, addLabel: tab === 'amigos' ? 'Agregar amigo' : 'Agregar miembro' };
+  }
+
+  componentDidMount() {
+    this._on = () => this.forceUpdate();
+    try { window.addEventListener('storage', this._on); } catch (e) {}
+    this._tm = setInterval(() => this.forceUpdate(), 60000);
+    try { this.migrate(); } catch (e) {}
+    try { this.autoBackup(); } catch (e) {}
+  }
+  migrate() {
+    const V = 2;
+    const cur = this.lsGet('mr_ver', 0);
+    if (cur >= V) return;
+    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_asistencia'].some((k) => this.lsGet(k, null) !== null);
+    if (hay) this.makeBackup('update');
+    this.lsSet('mr_ver', V);
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this._on); } catch (e) {}
+    clearInterval(this._tm);
+  }
+  lsGet(k, d) {
+    try { const s = window.localStorage.getItem(k); if (s) return JSON.parse(s); } catch (e) {}
+    return (this._mem && this._mem[k] !== undefined) ? this._mem[k] : d;
+  }
+  lsSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); if (this._mem) delete this._mem[k]; }
+    catch (e) { this._mem = this._mem || {}; this._mem[k] = v; }
+  }
+  getCfg() { return { mode: 'auto', night: '19:00', day: '06:00', ...this.lsGet('mr_cfg', {}) }; }
+  setCfg(p) { this.lsSet('mr_cfg', { ...this.getCfg(), ...p }); this.forceUpdate(); }
+  getProfile() { return { nombre: '', iglesia: '', ...this.lsGet('mr_profile', {}) }; }
+  setProfile(p) { this.lsSet('mr_profile', { ...this.getProfile(), ...p }); this.forceUpdate(); }
+  isNight(c) {
+    if (c.mode === 'night') return true;
+    if (c.mode === 'day') return false;
+    const d = new Date(); const m = d.getHours() * 60 + d.getMinutes();
+    const tm = (h) => { const p = String(h).split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+    const n = tm(c.night), a = tm(c.day);
+    return n > a ? (m >= n || m < a) : (m >= n && m < a);
+  }
+  getBk() { return { auto: true, every: 'dia', ...this.lsGet('mr_bkcfg', {}) }; }
+  collect() {
+    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), asistencia: this.lsGet('mr_asistencia', null) };
+  }
+  makeBackup(kind) {
+    const snap = { t: new Date().toISOString(), tipo: kind, datos: this.collect() };
+    this.lsSet('mr_backups', [snap, ...this.lsGet('mr_backups', [])].slice(0, 3));
+    return snap;
+  }
+  autoBackup() {
+    const bk = this.getBk();
+    if (!bk.auto) return;
+    const list = this.lsGet('mr_backups', []);
+    const last = list.length ? new Date(list[0].t).getTime() : 0;
+    const gap = bk.every === 'semana' ? 7 * 86400000 : 86400000;
+    if (Date.now() - last >= gap) this.makeBackup('auto');
+  }
+  fmtDT(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap;
+  }
+  themeVals() {
+    const c = this.getCfg(); const night = this.isNight(c); const pr = this.getProfile();
+    const D = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const n = new Date();
+    return {
+      themeVars: night ? '--bg:linear-gradient(180deg,#1C2B57 0%,#13224C 55%,#0D1936 100%);--text:#FFFFFF;--muted:#B9C5E8;--pill:rgba(255,255,255,0.10);--stroke:rgba(255,255,255,0.22);--nav:#0F1A3B;--navstroke:rgba(255,255,255,0.12);--danger:#FF8A7A;--sec:#2A3B6B;--sec-text:#FFFFFF;--accent2:#FF9A8B;color-scheme:dark;' : '--bg:linear-gradient(180deg,#D9EAFF 0%,#EDF4FF 50%,#FFF6E3 100%);--text:#14213D;--muted:#4A5A7A;--pill:#FFFFFF;--stroke:#B3C0E0;--nav:#FFFFFF;--navstroke:#D5DDF0;--danger:#B3261E;--sec:#DCE6F7;--sec-text:#14213D;--accent2:#C23524;color-scheme:light;',
+      themeToggle: () => this.setCfg({ mode: night ? 'day' : 'night' }),
+      sunDisplay: night ? 'block' : 'none', moonDisplay: night ? 'none' : 'block',
+      saludoNombre: pr.nombre ? pr.nombre.split(' ')[0] : 'pastor',
+      fechaHoy: D[n.getDay()].charAt(0).toUpperCase() + D[n.getDay()].slice(1) + ', ' + n.getDate() + ' de ' + MM[n.getMonth()]
+    };
+  }
+  renderVals() { return { ...this.baseVals(), ...this.themeVals() }; }
+
+}
+</script>
+</body>
+</html>

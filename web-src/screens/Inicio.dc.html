@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pastify - Inicio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+@media (max-height:760px){.opt{display:none !important}}
+</style>
+</helmet>
+<div style="{{themeVars}}--g:clamp(6px,1.3vh,12px);--s:clamp(10px,2.2vh,20px);--px:clamp(14px,5vw,22px);position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif">
+<div style="position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column">
+<main style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+
+<div style="padding:var(--s) var(--px) 0;display:flex;flex-direction:column;gap:var(--g)">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <img src="/_blob/635ff7f9e2873a3c234bd673c8e50070" alt="" style="width:44px;height:44px;border-radius:22px;box-shadow:0 3px 0 rgba(0,0,0,.25);flex:0 0 auto">
+      <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:26px;line-height:30px;font-weight:800">Pastify</span>
+    </div>
+    <button onClick="{{ themeToggle }}" aria-label="Cambiar entre tema de día y de noche" style="width:44px;height:44px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.25);flex:0 0 auto"><span style="display:{{sunDisplay}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><span style="display:{{moonDisplay}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span></button>
+  </div>
+  <span style="font-size:15px;line-height:20px">Hola, {{saludoNombre}}. ¿Qué quieres hacer hoy?</span>
+</div>
+<div style="padding:var(--g) var(--px) 0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--g)">
+  <div style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(104px,1fr));gap:clamp(8px,1.6vh,14px)"><a href="Main.dc.html" style="background:#9A5207;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><g stroke="#FFC93C" stroke-width="4" stroke-linecap="round"><path d="M74 6v6M74 56v6M44 34h6M98 34h6M53 13l4 4M95 13l-4 4M53 55l4-4M95 55l-4-4"/></g><circle cx="74" cy="34" r="17" fill="#FFC93C"/><g fill="#FFFFFF"><ellipse cx="42" cy="64" rx="22" ry="12"/><ellipse cx="62" cy="60" rx="16" ry="14"/><ellipse cx="82" cy="66" rx="16" ry="10"/></g><ellipse cx="60" cy="84" rx="30" ry="5" fill="rgba(0,0,0,.22)"/></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Mi día</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:33%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">1 de 3 tareas</span></a><a href="Lista.dc.html" style="background:#1E6B3A;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.22)"/><rect x="34" y="8" width="52" height="72" rx="7" fill="#C98B4A"/><rect x="40" y="16" width="40" height="58" rx="3" fill="#FFF3D6"/><rect x="48" y="3" width="24" height="12" rx="4" fill="#8A5A2B"/><g stroke="#3DBE6B" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M45 29l3.5 3.5L55 25"/><path d="M45 44l3.5 3.5L55 40"/><path d="M45 59l3.5 3.5L55 55"/></g><g stroke="#B9B2A0" stroke-width="3" stroke-linecap="round"><path d="M60 29h15M60 44h15M60 59h15"/></g></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Pasar lista</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:72%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">18 de 25 presentes</span></a><a href="Personas.dc.html" style="background:#0F4C6B;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.22)"/><circle cx="44" cy="30" r="12" fill="#F2C9A0"/><path d="M24 76c0-16 9-27 20-27s20 11 20 27z" fill="#FFC93C"/><circle cx="78" cy="34" r="13" fill="#D9A06B"/><path d="M56 80c0-17 10-29 22-29s22 12 22 29z" fill="#E5533D"/><path d="M33 25c3-8 15-8 18 0M67 29c3-9 19-9 22 0" stroke="#3B2A1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Personas</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:62%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">25 miembros activos</span></a><a href="Reuniones.dc.html" style="background:#A8431F;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.22)"/><rect x="24" y="14" width="72" height="62" rx="9" fill="#FFF3D6"/><path d="M24 23a9 9 0 0 1 9-9h54a9 9 0 0 1 9 9v10H24z" fill="#E5533D"/><rect x="38" y="6" width="7" height="14" rx="3.5" fill="#8A5A2B"/><rect x="75" y="6" width="7" height="14" rx="3.5" fill="#8A5A2B"/><g fill="#E8D5A8"><rect x="33" y="42" width="12" height="9" rx="2"/><rect x="54" y="42" width="12" height="9" rx="2"/><rect x="75" y="42" width="12" height="9" rx="2"/><rect x="33" y="58" width="12" height="9" rx="2"/><rect x="54" y="58" width="12" height="9" rx="2"/></g><circle cx="81" cy="63" r="9" fill="#3DBE6B"/><path d="M76.5 63l3.3 3.3 5.7-6" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Reuniones</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:40%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">2 reuniones agendadas</span></a><a href="Equipo.dc.html" style="background:#2B2A6B;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.22)"/><circle cx="32" cy="44" r="10" fill="#F2C9A0"/><path d="M14 78c0-14 8-23 18-23s18 9 18 23z" fill="#4DA3FF"/><circle cx="90" cy="44" r="10" fill="#D9A06B"/><path d="M72 78c0-14 8-23 18-23s18 9 18 23z" fill="#3DBE6B"/><circle cx="60" cy="30" r="13" fill="#E9B88A"/><path d="M38 80c0-18 10-30 22-30s22 12 22 30z" fill="#FFC93C"/><path d="M60 6l2.6 5.4 5.9.8-4.3 4.1 1 5.9L60 19.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#FFFFFF"/></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Equipo</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:67%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">4 de 6 cumplen</span></a><a href="Informes.dc.html" style="background:#7A2E63;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.30);padding:clamp(8px,1.5vh,12px) 12px;display:flex;flex-direction:column;gap:4px;min-height:0;color:#FFFFFF"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="84" rx="36" ry="5" fill="rgba(0,0,0,.22)"/><rect x="28" y="8" width="54" height="70" rx="6" fill="#FFFFFF"/><rect x="35" y="16" width="26" height="5" rx="2.5" fill="#D6402F"/><g fill="#C9D2E8"><rect x="35" y="26" width="40" height="3" rx="1.5"/><rect x="35" y="33" width="32" height="3" rx="1.5"/></g><rect x="37" y="52" width="9" height="17" fill="#3DBE6B"/><rect x="50" y="44" width="9" height="25" fill="#FFC93C"/><rect x="63" y="38" width="9" height="31" fill="#4DA3FF"/><circle cx="88" cy="62" r="15" fill="#D6402F"/><path d="M81 62h13M89 55l7 7-7 7" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:19px;font-weight:700;color:#FFFFFF">Informes</span><div style="height:8px;border-radius:4px;background:rgba(255,255,255,.28)"><div style="width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.78)"></div></div><span style="font-size:12px;line-height:15px;color:#FFFFFF">1 hoja lista</span></a></div>
+  <a href="Cumples.dc.html" style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);display:flex;align-items:center;gap:10px;padding:6px 12px;flex:0 0 auto">
+    <div style="width:44px;height:40px;display:flex"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="flex:1 1 0;min-height:0;width:100%"><ellipse cx="60" cy="82" rx="38" ry="5" fill="rgba(0,0,0,.18)"/><rect x="22" y="46" width="76" height="32" rx="7" fill="#F7A8C8"/><rect x="22" y="46" width="76" height="11" rx="5.5" fill="#FFF3D6"/><rect x="32" y="30" width="56" height="18" rx="5" fill="#FFF3D6"/><rect x="42" y="16" width="5" height="14" rx="2" fill="#4DA3FF"/><rect x="58" y="16" width="5" height="14" rx="2" fill="#FFC93C"/><rect x="74" y="16" width="5" height="14" rx="2" fill="#3DBE6B"/><path d="M44.5 4c3 4 2 8 0 9-2-1-3-5 0-9zM60.5 4c3 4 2 8 0 9-2-1-3-5 0-9zM76.5 4c3 4 2 8 0 9-2-1-3-5 0-9z" fill="#FF8A3D"/></svg></div>
+    <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column">
+      <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:15px;line-height:19px;font-weight:700">Próximo cumpleaños</span>
+      <span style="font-size:13px;line-height:17px;color:var(--muted)">{{cumpleTxt}}</span>
+    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M9 5l7 7-7 7"/></svg>
+  </a>
+  <div style="display:flex;gap:var(--g);flex:0 0 auto">
+    <a href="Agendar.dc.html" style="min-height:40px;border-radius:14px;border:0;background:#D6402F;color:#FFFFFF;font-size:15px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 #8F2619;flex:1 1 0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.22);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span>Agendar</a>
+    <a href="Ajustes.dc.html" style="min-height:36px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);font-size:14px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,0.25);flex:1 1 0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.16);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Ajustes</a>
+  </div>
+</div>
+<footer style="padding:8px var(--px) 12px;text-align:center;font-size:12px;font-weight:700;color:var(--muted)">App por OR</footer>
+</main>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  ageOf(b, t) {
+    let a = t.getFullYear() - b.getFullYear();
+    const m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    return a;
+  }
+  nextBd(b, t) {
+    let n = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (n < t) n = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());
+    return n;
+  }
+  fmt(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    return d.getDate() + ' ' + M[d.getMonth()];
+  }
+  ini(name) { return name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  people() {
+    const t = this.today();
+    const mk = (id, name, turn, ahead) => {
+      const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ahead);
+      return { id, name, birth: new Date(d.getFullYear() - turn, d.getMonth(), d.getDate()) };
+    };
+    return [
+      mk('mario', 'Don Mario', 68, 1),
+      mk('mateo', 'Mateo P.', 9, 15),
+      mk('sofia', 'Sofía R.', 29, 9),
+      mk('carlos', 'Carlos P.', 41, 25),
+      mk('lucia', 'Lucía M.', 36, 40),
+      mk('pedro', 'Pedro S.', 38, 52),
+      mk('rosa', 'Rosa M.', 55, 75),
+      mk('ana', 'Ana G.', 24, 120),
+      mk('daniel', 'Daniel V.', 33, 210),
+      mk('elena', 'Elena T.', 61, 330)
+    ];
+  }
+
+  baseVals() {
+    const t = this.today();
+    const list = this.people().map((p) => { const nb = this.nextBd(p.birth, t); return { p, nb, days: Math.round((nb - t) / 86400000) }; }).sort((a, b) => a.days - b.days);
+    const f = list[0];
+    const when = f.days === 0 ? 'hoy' : f.days === 1 ? 'mañana' : 'en ' + f.days + ' días';
+    return { cumpleTxt: f.p.name + ' cumple ' + (f.nb.getFullYear() - f.p.birth.getFullYear()) + ' años ' + when };
+  }
+
+  componentDidMount() {
+    this._on = () => this.forceUpdate();
+    try { window.addEventListener('storage', this._on); } catch (e) {}
+    this._tm = setInterval(() => this.forceUpdate(), 60000);
+    try { this.migrate(); } catch (e) {}
+    try { this.autoBackup(); } catch (e) {}
+  }
+  migrate() {
+    const V = 2;
+    const cur = this.lsGet('mr_ver', 0);
+    if (cur >= V) return;
+    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_asistencia'].some((k) => this.lsGet(k, null) !== null);
+    if (hay) this.makeBackup('update');
+    this.lsSet('mr_ver', V);
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this._on); } catch (e) {}
+    clearInterval(this._tm);
+  }
+  lsGet(k, d) {
+    try { const s = window.localStorage.getItem(k); if (s) return JSON.parse(s); } catch (e) {}
+    return (this._mem && this._mem[k] !== undefined) ? this._mem[k] : d;
+  }
+  lsSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); if (this._mem) delete this._mem[k]; }
+    catch (e) { this._mem = this._mem || {}; this._mem[k] = v; }
+  }
+  getCfg() { return { mode: 'auto', night: '19:00', day: '06:00', ...this.lsGet('mr_cfg', {}) }; }
+  setCfg(p) { this.lsSet('mr_cfg', { ...this.getCfg(), ...p }); this.forceUpdate(); }
+  getProfile() { return { nombre: '', iglesia: '', ...this.lsGet('mr_profile', {}) }; }
+  setProfile(p) { this.lsSet('mr_profile', { ...this.getProfile(), ...p }); this.forceUpdate(); }
+  isNight(c) {
+    if (c.mode === 'night') return true;
+    if (c.mode === 'day') return false;
+    const d = new Date(); const m = d.getHours() * 60 + d.getMinutes();
+    const tm = (h) => { const p = String(h).split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+    const n = tm(c.night), a = tm(c.day);
+    return n > a ? (m >= n || m < a) : (m >= n && m < a);
+  }
+  getBk() { return { auto: true, every: 'dia', ...this.lsGet('mr_bkcfg', {}) }; }
+  collect() {
+    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), asistencia: this.lsGet('mr_asistencia', null) };
+  }
+  makeBackup(kind) {
+    const snap = { t: new Date().toISOString(), tipo: kind, datos: this.collect() };
+    this.lsSet('mr_backups', [snap, ...this.lsGet('mr_backups', [])].slice(0, 3));
+    return snap;
+  }
+  autoBackup() {
+    const bk = this.getBk();
+    if (!bk.auto) return;
+    const list = this.lsGet('mr_backups', []);
+    const last = list.length ? new Date(list[0].t).getTime() : 0;
+    const gap = bk.every === 'semana' ? 7 * 86400000 : 86400000;
+    if (Date.now() - last >= gap) this.makeBackup('auto');
+  }
+  fmtDT(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap;
+  }
+  themeVals() {
+    const c = this.getCfg(); const night = this.isNight(c); const pr = this.getProfile();
+    const D = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const n = new Date();
+    return {
+      themeVars: night ? '--bg:linear-gradient(180deg,#1C2B57 0%,#13224C 55%,#0D1936 100%);--text:#FFFFFF;--muted:#B9C5E8;--pill:rgba(255,255,255,0.10);--stroke:rgba(255,255,255,0.22);--nav:#0F1A3B;--navstroke:rgba(255,255,255,0.12);--danger:#FF8A7A;--sec:#2A3B6B;--sec-text:#FFFFFF;--accent2:#FF9A8B;color-scheme:dark;' : '--bg:linear-gradient(180deg,#D9EAFF 0%,#EDF4FF 50%,#FFF6E3 100%);--text:#14213D;--muted:#4A5A7A;--pill:#FFFFFF;--stroke:#B3C0E0;--nav:#FFFFFF;--navstroke:#D5DDF0;--danger:#B3261E;--sec:#DCE6F7;--sec-text:#14213D;--accent2:#C23524;color-scheme:light;',
+      themeToggle: () => this.setCfg({ mode: night ? 'day' : 'night' }),
+      sunDisplay: night ? 'block' : 'none', moonDisplay: night ? 'none' : 'block',
+      saludoNombre: pr.nombre ? pr.nombre.split(' ')[0] : 'pastor',
+      fechaHoy: D[n.getDay()].charAt(0).toUpperCase() + D[n.getDay()].slice(1) + ', ' + n.getDate() + ' de ' + MM[n.getMonth()]
+    };
+  }
+  renderVals() { return { ...this.baseVals(), ...this.themeVals() }; }
+
+}
+</script>
+</body>
+</html>

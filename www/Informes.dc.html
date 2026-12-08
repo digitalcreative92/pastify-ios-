@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts.css">
+<title>Pastify - Informes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+@media (max-height:760px){.opt{display:none !important}}
+</style>
+</helmet>
+<div style="{{themeVars}}--g:clamp(6px,1.3vh,12px);--s:clamp(10px,2.2vh,20px);--px:clamp(14px,5vw,22px);position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif">
+<div style="position:relative;max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column">
+<main style="flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+
+<div style="padding:var(--s) var(--px) 0;display:flex;align-items:center;justify-content:space-between;gap:8px">
+  <h1 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:26px;line-height:30px;font-weight:800">Informes</h1>
+  <span style="flex:0 0 auto;font-size:12px;line-height:16px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--pill);color:var(--text)">Vista previa</span>
+</div>
+<div style="padding:var(--g) var(--px) 0;flex:1 1 auto;min-height:0;overflow-y:auto">
+  <div style="background:#FFFFFF;--text:#14213D;--muted:#5B6785;color:var(--text);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);padding:12px;display:flex;flex-direction:column;gap:8px;font-size:11px;line-height:15px">
+    <div style="display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:3px solid #D6402F">
+      <img src="assets/logo.png" alt="" style="width:34px;height:34px;border-radius:17px;flex:0 0 auto">
+      <div style="flex:1 1 auto;min-width:0">
+        <div style="font-family:'Baloo 2','Nunito',sans-serif;font-size:16px;line-height:18px;font-weight:800">Informe semanal</div>
+        <div style="color:var(--muted)">Pastify</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:2px">
+      <span style="font-weight:800">Iglesia</span><span>{{iglesiaTxt}}</span>
+      <span style="font-weight:800">Pastor</span><span>{{pastorTxt}}</span>
+      <span style="font-weight:800">Semana</span><span>{{semana}}</span>
+      <span style="font-weight:800">Impreso</span><span>{{impreso}}</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:13px;line-height:17px;font-weight:700;border-bottom:1px solid #E3E8F4">Asistencia por reunión</span>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 32px;gap:4px;color:var(--muted);font-weight:700"><span>Reunión</span><span>Esta</span><span>Ant.</span><span>Dif.</span></div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 32px;gap:4px;align-items:center"><span>{{r.name}}</span><span style="font-weight:800">{{r.now}}</span><span>{{r.prev}}</span><span style="font-weight:800;color:{{r.fg}}">{{r.delta}}</span></div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:13px;line-height:17px;font-weight:700;border-bottom:1px solid #E3E8F4">Comparación semanal · Celebración</span>
+      <div style="display:grid;grid-template-columns:78px minmax(0,1fr) 64px;gap:6px;align-items:center"><span>Esta semana</span><div style="height:8px;border-radius:4px;background:#E3E8F4"><div style="width:{{wNow}};height:8px;border-radius:4px;background:#D6402F"></div></div><span style="font-weight:800;text-align:right">{{totNow}}</span></div>
+      <div style="display:grid;grid-template-columns:78px minmax(0,1fr) 64px;gap:6px;align-items:center"><span>Semana pasada</span><div style="height:8px;border-radius:4px;background:#E3E8F4"><div style="width:{{wPrev}};height:8px;border-radius:4px;background:#9AA8CC"></div></div><span style="text-align:right">{{totPrev}}</span></div>
+      <span style="font-weight:800;color:#1F6B3A">{{cambio}}</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <span style="font-family:'Baloo 2','Nunito',sans-serif;font-size:13px;line-height:17px;font-weight:700;border-bottom:1px solid #E3E8F4">Miembros y amigos</span>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+        <div style="background:#EEF2FB;border-radius:8px;padding:6px 8px"><div style="color:var(--muted)">Miembros</div><div style="font-weight:800;font-size:13px">{{miTxt}}</div><div>{{miCmp}}</div></div>
+        <div style="background:#EEF2FB;border-radius:8px;padding:6px 8px"><div style="color:var(--muted)">Amigos de la iglesia</div><div style="font-weight:800;font-size:13px">{{amTxt}}</div><div>{{amCmp}}</div></div>
+      </div>
+      <span><b>Cumpleaños de la semana:</b> {{cumple}}</span>
+    </div>
+
+    <div style="color:var(--muted);font-size:10px;line-height:13px;border-top:1px solid #E3E8F4;padding-top:4px">Generado con Pastify · {{impreso}}</div>
+  </div>
+</div>
+<div style="padding:var(--g) var(--px) 0;display:flex;gap:var(--g);flex:0 0 auto">
+  <button onClick="{{ openDownload }}" style="min-height:40px;border-radius:14px;border:0;background:#D6402F;color:#FFFFFF;font-size:15px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 #8F2619;flex:1 1 0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.22);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>Descargar</button>
+  <button onClick="{{ openShare }}" style="min-height:36px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);font-size:14px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,0.25);flex:1 1 0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.16);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>Compartir</button>
+</div>
+<span aria-live="polite" style="padding:6px var(--px) 6px;font-size:12px;line-height:16px;text-align:center;color:var(--muted);min-height:16px">{{msg}}</span>
+</main>
+<nav aria-label="Principal" style="border-top:1px solid var(--navstroke);background:var(--nav);color:var(--text);display:flex;padding:4px 4px 8px">
+<a href="Inicio.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M4 11l8-7 8 7v9H4z"/></svg>Inicio</a>
+<a href="Personas.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5a3.5 3.5 0 0 1 0 6.5M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></svg>Personas</a>
+<a href="Reuniones.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reuniones</a>
+<a href="Asistencia.dc.html" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:11px;font-weight:600"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Asistencia</a>
+<a href="Informes.dc.html" aria-current="page" style="flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--accent2);font-size:11px;font-weight:800"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Informes</a>
+</nav>
+<div style="display:{{dlDisplay}};position:absolute;inset:0;z-index:10;background:rgba(5,10,30,.55);align-items:flex-end">
+  <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);width:100%;border-radius:20px 20px 0 0;padding:14px var(--px) 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:18px;line-height:22px;font-weight:700">Descargar informe</h2><button onClick="{{ closeSheet }}" aria-label="Cerrar" style="width:36px;height:36px;border:0;border-radius:12px;background:var(--pill);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <button onClick="{{ downloadPdf }}" style="min-height:40px;border-radius:14px;border:0;background:#D6402F;color:#FFFFFF;font-size:15px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 #8F2619;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.22);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span>PDF para imprimir</button>
+    <button onClick="{{ downloadHtml }}" style="min-height:36px;border-radius:14px;border:0;background:var(--sec);color:var(--sec-text);font-size:14px;font-weight:700;font-family:'Baloo 2','Nunito',sans-serif;box-shadow:0 3px 0 rgba(0,0,0,0.25);min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,0.16);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:0px;flex:0 0 auto"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span>Hoja web (HTML)</button>
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">El informe lleva la fecha y la hora de impresión, tu nombre y tu iglesia.</span>
+  </div>
+</div>
+<div style="display:{{shDisplay}};position:absolute;inset:0;z-index:10;background:rgba(5,10,30,.55);align-items:flex-end">
+  <div style="background:#FFFFFF;border:1px solid rgba(20,33,61,0.10);border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,0.18);--text:#14213D;--muted:#5B6785;--pill:#EEF2FB;--stroke:#C9D2E8;color:var(--text);width:100%;border-radius:20px 20px 0 0;padding:14px var(--px) 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:'Baloo 2','Nunito',sans-serif;font-size:18px;line-height:22px;font-weight:700">Compartir informe</h2><button onClick="{{ closeSheet }}" aria-label="Cerrar" style="width:36px;height:36px;border:0;border-radius:12px;background:var(--pill);color:var(--text)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <a href="{{waHref}}" target="_blank" rel="noopener noreferrer" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#1F9D55;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M4 5h16v11H9l-5 4z"/></svg></span>WhatsApp</a><a href="{{tgHref}}" target="_blank" rel="noopener noreferrer" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#2A8FD0;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M3 11l18-8-8 18-2-8z"/></svg></span>Telegram</a><a href="{{mailHref}}" target="_blank" rel="noopener noreferrer" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#6B7390;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Correo</a><button onClick="{{ shareNative }}" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#7A2E63;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>Más apps</button><button onClick="{{ sharePdf }}" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#D6402F;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span>PDF</button><button onClick="{{ copyText }}" style="background:var(--pill);border:1px solid var(--stroke);border-radius:14px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--text);padding:6px 2px"><span style="width:32px;height:32px;border-radius:16px;background:#2B4A9A;display:flex;align-items:center;justify-content:center;color:#FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:0px;flex:0 0 auto"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span>Copiar texto</button>
+    </div>
+    <span style="font-size:12px;line-height:16px;color:var(--muted)">«Más apps» abre la lista de tu teléfono, con Facebook, Instagram y las demás redes que tengas.</span>
+  </div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+
+  today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  ageOf(b, t) {
+    let a = t.getFullYear() - b.getFullYear();
+    const m = t.getMonth() - b.getMonth();
+    if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+    return a;
+  }
+  nextBd(b, t) {
+    let n = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (n < t) n = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());
+    return n;
+  }
+  fmt(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    return d.getDate() + ' ' + M[d.getMonth()];
+  }
+  ini(name) { return name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  people() {
+    const t = this.today();
+    const mk = (id, name, turn, ahead) => {
+      const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + ahead);
+      return { id, name, birth: new Date(d.getFullYear() - turn, d.getMonth(), d.getDate()) };
+    };
+    return [
+      mk('mario', 'Don Mario', 68, 1),
+      mk('mateo', 'Mateo P.', 9, 15),
+      mk('sofia', 'Sofía R.', 29, 9),
+      mk('carlos', 'Carlos P.', 41, 25),
+      mk('lucia', 'Lucía M.', 36, 40),
+      mk('pedro', 'Pedro S.', 38, 52),
+      mk('rosa', 'Rosa M.', 55, 75),
+      mk('ana', 'Ana G.', 24, 120),
+      mk('daniel', 'Daniel V.', 33, 210),
+      mk('elena', 'Elena T.', 61, 330)
+    ];
+  }
+
+  sg(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0'; }
+  sgA(n) { return this.sg(n).replace('−', '-'); }
+  report() {
+    const pr = this.getProfile(); const now = new Date(); const t = this.today();
+    const mon = new Date(t.getFullYear(), t.getMonth(), t.getDate() - ((t.getDay() + 6) % 7));
+    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+    const rows = [['Celebración', 18, 15], ['Alcance', 7, 4], ['Esc. Bíblica', 10, 11], ['Mep', 8, 9], ['Planeación', 5, 5]]
+      .map((r) => ({ name: r[0], now: r[1], prev: r[2], diff: r[1] - r[2] }));
+    const bd = this.people().map((p) => { const nb = this.nextBd(p.birth, t); return { p, days: Math.round((nb - t) / 86400000), age: nb.getFullYear() - p.birth.getFullYear() }; })
+      .filter((x) => x.days >= 0 && x.days <= 6);
+    return {
+      iglesia: pr.iglesia, pastor: pr.nombre,
+      semana: this.fmt(mon) + ' al ' + this.fmt(sun) + ' ' + sun.getFullYear(),
+      impreso: this.fmtDT(now), rows,
+      tot: { now: 18, prev: 15, of: 25 }, mi: { now: 14, prev: 12, of: 25 }, am: { now: 4, prev: 3, of: 12 },
+      cumple: bd.length ? bd.map((x) => x.p.name + ' (' + x.age + ')').join(', ') : 'Sin cumpleaños esta semana'
+    };
+  }
+  reportText(d) {
+    return 'Informe semanal - ' + (d.iglesia || 'Pastify') + '\n' + 'Pastor: ' + (d.pastor || '-') + '\n' + 'Semana: ' + d.semana + '\n' +
+      'Celebración: ' + d.tot.now + ' de ' + d.tot.of + ' (' + this.sg(d.tot.now - d.tot.prev) + ' vs semana pasada)\n' +
+      'Miembros: ' + d.mi.now + ' de ' + d.mi.of + ' (' + this.sg(d.mi.now - d.mi.prev) + ')\n' +
+      'Amigos: ' + d.am.now + ' de ' + d.am.of + ' (' + this.sg(d.am.now - d.am.prev) + ')\n' +
+      'Impreso: ' + d.impreso;
+  }
+  esc(s) {
+    return String(s).split('').map((ch) => {
+      const c = ch.charCodeAt(0);
+      if (ch === '\\' || ch === '(' || ch === ')') return '\\' + ch;
+      if (c < 32) return ' ';
+      if (c < 127) return ch;
+      if (c < 256) return '\\' + ('00' + c.toString(8)).slice(-3);
+      return '?';
+    }).join('');
+  }
+  buildPdf(d) {
+    const ops = [];
+    const T = (x, y, s, size, bold, rgb) => ops.push((rgb || '0.08 0.13 0.24') + ' rg BT /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + x + ' ' + y + ' Td (' + this.esc(s) + ') Tj ET');
+    const R = (x, y, w, h, rgb) => ops.push(rgb + ' rg ' + x + ' ' + y + ' ' + w + ' ' + h + ' re f');
+    const gray = '0.35 0.4 0.52';
+    R(0, 772, 595, 70, '0.11 0.17 0.34');
+    T(40, 806, 'Informe semanal', 22, true, '1 1 1');
+    T(40, 786, 'Pastify', 10, false, '0.85 0.89 0.98');
+    T(40, 748, 'Iglesia:', 11, true); T(110, 748, d.iglesia || '-', 11, false);
+    T(40, 732, 'Pastor:', 11, true); T(110, 732, d.pastor || '-', 11, false);
+    T(40, 716, 'Semana:', 11, true); T(110, 716, d.semana, 11, false);
+    T(40, 700, 'Impreso:', 11, true); T(110, 700, d.impreso, 11, false);
+    R(40, 684, 515, 2, '0.84 0.25 0.18');
+    T(40, 664, 'Asistencia por reunión', 13, true);
+    T(40, 644, 'Reunión', 9, true, gray); T(330, 644, 'Esta semana', 9, true, gray); T(410, 644, 'Anterior', 9, true, gray); T(490, 644, 'Diferencia', 9, true, gray);
+    d.rows.forEach((r, i) => {
+      const y = 624 - i * 20;
+      T(40, y, r.name, 11, false); T(345, y, String(r.now), 11, true); T(420, y, String(r.prev), 11, false); T(510, y, this.sgA(r.diff), 11, true);
+    });
+    const pn = Math.round(d.tot.now / d.tot.of * 100), pp = Math.round(d.tot.prev / d.tot.of * 100);
+    T(40, 506, 'Comparación semanal · Celebración', 13, true);
+    T(40, 484, 'Esta semana', 10, false); R(130, 482, 300 * d.tot.now / d.tot.of, 10, '0.84 0.25 0.18'); T(440, 484, d.tot.now + ' de ' + d.tot.of + ' (' + pn + ' %)', 10, true);
+    T(40, 464, 'Semana pasada', 10, false); R(130, 462, 300 * d.tot.prev / d.tot.of, 10, '0.6 0.66 0.8'); T(440, 464, d.tot.prev + ' de ' + d.tot.of + ' (' + pp + ' %)', 10, false);
+    T(40, 442, 'Cambio: ' + this.sgA(d.tot.now - d.tot.prev) + ' personas (' + this.sgA(pn - pp) + ' puntos)', 11, true);
+    T(40, 406, 'Miembros y amigos', 13, true);
+    T(40, 384, 'Miembros: ' + d.mi.now + ' de ' + d.mi.of + ' presentes (semana pasada ' + d.mi.prev + ', ' + this.sgA(d.mi.now - d.mi.prev) + ')', 11, false);
+    T(40, 366, 'Amigos de la iglesia: ' + d.am.now + ' de ' + d.am.of + ' presentes (semana pasada ' + d.am.prev + ', ' + this.sgA(d.am.now - d.am.prev) + ')', 11, false);
+    T(40, 344, 'Cumpleaños de la semana: ' + d.cumple, 11, false);
+    R(40, 62, 515, 1, '0.8 0.83 0.9');
+    T(40, 46, 'Generado con Pastify · Impreso ' + d.impreso, 9, false, gray);
+    const content = ops.join('\n');
+    const objs = [
+      '<</Type/Catalog/Pages 2 0 R>>',
+      '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+      '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 4 0 R/F2 5 0 R>>>>/Contents 6 0 R>>',
+      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>',
+      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>',
+      '<</Length ' + content.length + '>>\nstream\n' + content + '\nendstream'
+    ];
+    let pdf = '%PDF-1.4\n'; const offs = [];
+    objs.forEach((o, i) => { offs.push(pdf.length); pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    const xr = pdf.length;
+    pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+    offs.forEach((o) => { pdf += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+    pdf += 'trailer\n<</Size ' + (objs.length + 1) + '/Root 1 0 R>>\nstartxref\n' + xr + '\n%%EOF';
+    return pdf;
+  }
+  buildHtml(d) {
+    const h = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const rows = d.rows.map((r) => '<tr><td>' + h(r.name) + '</td><td>' + r.now + '</td><td>' + r.prev + '</td><td>' + h(this.sg(r.diff)) + '</td></tr>').join('');
+    const pn = Math.round(d.tot.now / d.tot.of * 100), pp = Math.round(d.tot.prev / d.tot.of * 100);
+    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe semanal</title><style>body{font-family:Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#14213D}h1{margin:0}h2{font-size:16px;border-bottom:1px solid #E3E8F4;padding-bottom:4px;margin-top:22px}.top{border-bottom:3px solid #D6402F;padding-bottom:8px;margin-bottom:12px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #E3E8F4;text-align:left}.bar{height:12px;border-radius:6px;background:#E3E8F4;margin:4px 0}.bar i{display:block;height:12px;border-radius:6px}small{color:#5B6785}</style></head><body>' +
+      '<div class="top"><h1>Informe semanal</h1><small>Pastify</small></div>' +
+      '<p><b>Iglesia:</b> ' + h(d.iglesia || '-') + '<br><b>Pastor:</b> ' + h(d.pastor || '-') + '<br><b>Semana:</b> ' + h(d.semana) + '<br><b>Impreso:</b> ' + h(d.impreso) + '</p>' +
+      '<h2>Asistencia por reunión</h2><table><tr><th>Reunión</th><th>Esta semana</th><th>Anterior</th><th>Diferencia</th></tr>' + rows + '</table>' +
+      '<h2>Comparación semanal · Celebración</h2><div>Esta semana: ' + d.tot.now + ' de ' + d.tot.of + ' (' + pn + ' %)</div><div class="bar"><i style="width:' + pn + '%;background:#D6402F"></i></div>' +
+      '<div>Semana pasada: ' + d.tot.prev + ' de ' + d.tot.of + ' (' + pp + ' %)</div><div class="bar"><i style="width:' + pp + '%;background:#9AA8CC"></i></div>' +
+      '<p><b>Cambio:</b> ' + h(this.sg(d.tot.now - d.tot.prev)) + ' personas</p>' +
+      '<h2>Miembros y amigos</h2><p>Miembros: ' + d.mi.now + ' de ' + d.mi.of + ' (' + h(this.sg(d.mi.now - d.mi.prev)) + ' vs semana pasada)<br>Amigos de la iglesia: ' + d.am.now + ' de ' + d.am.of + ' (' + h(this.sg(d.am.now - d.am.prev)) + ' vs semana pasada)<br>Cumpleaños de la semana: ' + h(d.cumple) + '</p>' +
+      '<p><small>Generado con Pastify · ' + h(d.impreso) + '</small></p></body></html>';
+  }
+  async saveFile(name, data, label) {
+    try {
+      const dl = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      if (!dl) { this.setState({ msg: 'La descarga no está disponible en esta vista.', sheet: null }); return; }
+      await dl.save({ filename: name, data });
+      this.setState({ msg: label + ' listo.', sheet: null });
+    } catch (e) {
+      this.setState({ msg: e && e.code === 'declined' ? 'Descarga cancelada.' : 'No se pudo descargar el archivo.', sheet: null });
+    }
+  }
+  async copy(text) {
+    try { await navigator.clipboard.writeText(text); this.setState({ msg: 'Texto copiado. Pégalo en Facebook, Instagram o donde quieras.', sheet: null }); }
+    catch (e) { this.setState({ msg: 'No se pudo copiar el texto.', sheet: null }); }
+  }
+  baseVals() {
+    const st = this.state || {};
+    const d = this.report();
+    const pn = Math.round(d.tot.now / d.tot.of * 100), pp = Math.round(d.tot.prev / d.tot.of * 100);
+    const ymd = new Date().toISOString().slice(0, 10);
+    const text = this.reportText(d);
+    const enc = encodeURIComponent(text);
+    const sheet = st.sheet || null;
+    const rows = d.rows.map((r) => ({
+      name: r.name, now: r.now, prev: r.prev, delta: this.sg(r.diff),
+      fg: r.diff > 0 ? '#1F6B3A' : r.diff < 0 ? '#9A4A12' : '#5B6785'
+    }));
+    return {
+      iglesiaTxt: d.iglesia || '—', pastorTxt: d.pastor || '—', semana: d.semana, impreso: d.impreso, rows,
+      wNow: pn + '%', wPrev: pp + '%',
+      totNow: d.tot.now + ' de ' + d.tot.of + ' (' + pn + ' %)', totPrev: d.tot.prev + ' de ' + d.tot.of + ' (' + pp + ' %)',
+      cambio: 'Cambio: ' + this.sg(d.tot.now - d.tot.prev) + ' personas (' + this.sg(pn - pp) + ' puntos)',
+      miTxt: d.mi.now + ' de ' + d.mi.of, miCmp: 'Semana pasada ' + d.mi.prev + ' (' + this.sg(d.mi.now - d.mi.prev) + ')',
+      amTxt: d.am.now + ' de ' + d.am.of, amCmp: 'Semana pasada ' + d.am.prev + ' (' + this.sg(d.am.now - d.am.prev) + ')',
+      cumple: d.cumple,
+      msg: st.msg || '',
+      dlDisplay: sheet === 'dl' ? 'flex' : 'none', shDisplay: sheet === 'sh' ? 'flex' : 'none',
+      openDownload: () => this.setState({ sheet: 'dl', msg: '' }),
+      openShare: () => this.setState({ sheet: 'sh', msg: '' }),
+      closeSheet: () => this.setState({ sheet: null }),
+      downloadPdf: () => this.saveFile('informe-semanal-' + ymd + '.pdf', this.buildPdf(this.report()), 'PDF'),
+      downloadHtml: () => this.saveFile('informe-semanal-' + ymd + '.html', this.buildHtml(this.report()), 'Hoja web'),
+      waHref: 'https://wa.me/?text=' + enc,
+      tgHref: 'https://t.me/share/url?url=%20&text=' + enc,
+      mailHref: 'mailto:?subject=' + encodeURIComponent('Informe semanal') + '&body=' + enc,
+      copyText: () => this.copy(text),
+      shareNative: async () => {
+        try {
+          if (navigator.share) { await navigator.share({ title: 'Informe semanal', text }); this.setState({ sheet: null }); }
+          else { await this.copy(text); }
+        } catch (e) { if (!e || e.name !== 'AbortError') { await this.copy(text); } }
+      },
+      sharePdf: async () => {
+        try {
+          const f = new File([this.buildPdf(this.report())], 'informe-semanal-' + ymd + '.pdf', { type: 'application/pdf' });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Informe semanal' }); this.setState({ sheet: null }); }
+          else { await this.saveFile('informe-semanal-' + ymd + '.pdf', this.buildPdf(this.report()), 'PDF'); }
+        } catch (e) { if (!e || e.name !== 'AbortError') { await this.saveFile('informe-semanal-' + ymd + '.pdf', this.buildPdf(this.report()), 'PDF'); } }
+      }
+    };
+  }
+
+  componentDidMount() {
+    this._on = () => this.forceUpdate();
+    try { window.addEventListener('storage', this._on); } catch (e) {}
+    this._tm = setInterval(() => this.forceUpdate(), 60000);
+    try { this.migrate(); } catch (e) {}
+    try { this.autoBackup(); } catch (e) {}
+  }
+  migrate() {
+    const V = 2;
+    const cur = this.lsGet('mr_ver', 0);
+    if (cur >= V) return;
+    const hay = ['mr_profile', 'mr_cfg', 'mr_bkcfg', 'mr_asistencia'].some((k) => this.lsGet(k, null) !== null);
+    if (hay) this.makeBackup('update');
+    this.lsSet('mr_ver', V);
+  }
+  componentWillUnmount() {
+    try { window.removeEventListener('storage', this._on); } catch (e) {}
+    clearInterval(this._tm);
+  }
+  lsGet(k, d) {
+    try { const s = window.localStorage.getItem(k); if (s) return JSON.parse(s); } catch (e) {}
+    return (this._mem && this._mem[k] !== undefined) ? this._mem[k] : d;
+  }
+  lsSet(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); if (this._mem) delete this._mem[k]; }
+    catch (e) { this._mem = this._mem || {}; this._mem[k] = v; }
+  }
+  getCfg() { return { mode: 'auto', night: '19:00', day: '06:00', ...this.lsGet('mr_cfg', {}) }; }
+  setCfg(p) { this.lsSet('mr_cfg', { ...this.getCfg(), ...p }); this.forceUpdate(); }
+  getProfile() { return { nombre: '', iglesia: '', ...this.lsGet('mr_profile', {}) }; }
+  setProfile(p) { this.lsSet('mr_profile', { ...this.getProfile(), ...p }); this.forceUpdate(); }
+  isNight(c) {
+    if (c.mode === 'night') return true;
+    if (c.mode === 'day') return false;
+    const d = new Date(); const m = d.getHours() * 60 + d.getMinutes();
+    const tm = (h) => { const p = String(h).split(':').map(Number); return (p[0] || 0) * 60 + (p[1] || 0); };
+    const n = tm(c.night), a = tm(c.day);
+    return n > a ? (m >= n || m < a) : (m >= n && m < a);
+  }
+  getBk() { return { auto: true, every: 'dia', ...this.lsGet('mr_bkcfg', {}) }; }
+  collect() {
+    return { perfil: this.lsGet('mr_profile', {}), ajustes: this.lsGet('mr_cfg', {}), respaldo: this.lsGet('mr_bkcfg', {}), asistencia: this.lsGet('mr_asistencia', null) };
+  }
+  makeBackup(kind) {
+    const snap = { t: new Date().toISOString(), tipo: kind, datos: this.collect() };
+    this.lsSet('mr_backups', [snap, ...this.lsGet('mr_backups', [])].slice(0, 3));
+    return snap;
+  }
+  autoBackup() {
+    const bk = this.getBk();
+    if (!bk.auto) return;
+    const list = this.lsGet('mr_backups', []);
+    const last = list.length ? new Date(list[0].t).getTime() : 0;
+    const gap = bk.every === 'semana' ? 7 * 86400000 : 86400000;
+    if (Date.now() - last >= gap) this.makeBackup('auto');
+  }
+  fmtDT(d) {
+    const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    let h = d.getHours(); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+    return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear() + ', ' + h + ':' + ('0' + d.getMinutes()).slice(-2) + ' ' + ap;
+  }
+  themeVals() {
+    const c = this.getCfg(); const night = this.isNight(c); const pr = this.getProfile();
+    const D = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const n = new Date();
+    return {
+      themeVars: night ? '--bg:linear-gradient(180deg,#1C2B57 0%,#13224C 55%,#0D1936 100%);--text:#FFFFFF;--muted:#B9C5E8;--pill:rgba(255,255,255,0.10);--stroke:rgba(255,255,255,0.22);--nav:#0F1A3B;--navstroke:rgba(255,255,255,0.12);--danger:#FF8A7A;--sec:#2A3B6B;--sec-text:#FFFFFF;--accent2:#FF9A8B;color-scheme:dark;' : '--bg:linear-gradient(180deg,#D9EAFF 0%,#EDF4FF 50%,#FFF6E3 100%);--text:#14213D;--muted:#4A5A7A;--pill:#FFFFFF;--stroke:#B3C0E0;--nav:#FFFFFF;--navstroke:#D5DDF0;--danger:#B3261E;--sec:#DCE6F7;--sec-text:#14213D;--accent2:#C23524;color-scheme:light;',
+      themeToggle: () => this.setCfg({ mode: night ? 'day' : 'night' }),
+      sunDisplay: night ? 'block' : 'none', moonDisplay: night ? 'none' : 'block',
+      saludoNombre: pr.nombre ? pr.nombre.split(' ')[0] : 'pastor',
+      fechaHoy: D[n.getDay()].charAt(0).toUpperCase() + D[n.getDay()].slice(1) + ', ' + n.getDate() + ' de ' + MM[n.getMonth()]
+    };
+  }
+  renderVals() { return { ...this.baseVals(), ...this.themeVals() }; }
+
+}
+</script>
+</body>
+</html>
