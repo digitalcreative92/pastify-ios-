@@ -26,7 +26,7 @@ fs.writeFileSync(path.join(www, 'fonts.css'), faces);
 for (const f of fs.readdirSync(path.join(src, 'icons'))) fs.copyFileSync(path.join(src, 'icons', f), path.join(www, f));
 fs.writeFileSync(path.join(www, 'manifest.webmanifest'), JSON.stringify({
   name: 'Pastify', short_name: 'Pastify', description: 'Cuidado pastoral: asistencia, personas, reuniones e informes',
-  start_url: './index.html', scope: './', display: 'standalone', orientation: 'portrait', lang: 'es',
+  start_url: './', scope: './', display: 'standalone', orientation: 'portrait', lang: 'es',
   background_color: '#0D1936', theme_color: '#0D1936',
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
@@ -52,14 +52,15 @@ location.replace(go);
 console.log('www listo:', fs.readdirSync(www).length, 'archivos');
 
 // Service worker: guarda todo para que abra sin internet. Cambia la versión en cada build.
-const all = []; (function walk(d, rel) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel + e.name; if (e.isDirectory()) walk(path.join(d, e.name), r + '/'); else if (e.name !== 'sw.js') all.push('./' + r); } })(www, '');
+const all = []; (function walk(d, rel) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel + e.name; if (e.isDirectory()) walk(path.join(d, e.name), r + '/'); else if (e.name !== 'sw.js') all.push('./' + r); } })(www, ''); all.unshift('./');
 fs.writeFileSync(path.join(www, 'sw.js'), `const V = 'pastify-${Date.now()}';
 const FILES = ${JSON.stringify(all)};
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
+const clean = async (r) => (r.redirected ? new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers }) : r);
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => Promise.all(FILES.map((f) => fetch(f, { cache: 'reload' }).then(clean).then((r) => r.ok && c.put(f, r)).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => (hit ? clean(hit) : fetch(e.request).then(clean))));
 });
 `);
 console.log('PWA lista:', all.length, 'archivos en caché');

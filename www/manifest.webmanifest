@@ -2,7 +2,7 @@
   "name": "Pastify",
   "short_name": "Pastify",
   "description": "Cuidado pastoral: asistencia, personas, reuniones e informes",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
